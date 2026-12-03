@@ -306,19 +306,30 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}body{background:var(--paper)
 html[data-cafe="art"]{--paper:#dbe1d9;--cream:#f6f4e6;--ink:#263b3d;--muted:#526565;--line:#a1b3a5;--coffee:#355b64;--green:#536c47;--accent:#c58b45;--scene:url('images/cafe/艺术风.webp');--frame:#26363d;--sky:#e5eee2}
 html[data-cafe="simple"]{--paper:#e8dfd5;--cream:#fff9ef;--ink:#352b29;--muted:#75645c;--line:#bba89b;--coffee:#9c5141;--green:#52654c;--accent:#dca05e;--scene:url('images/cafe/简约风.webp');--frame:#403333;--sky:#f3e2cc}
 body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px,transparent 0.65px);background-size:7px 7px;padding-bottom:110px}.site-header{background:var(--frame);color:var(--cream);border-bottom:4px solid var(--accent);backdrop-filter:none}.brand{font-family:Georgia,serif;letter-spacing:-1px}.brand span{color:var(--accent)}.site-header nav a[aria-current],.site-header nav a:hover{color:var(--sky)}
-.welcome{position:relative;display:flex;min-height:clamp(340px,45vw,520px);align-items:flex-end;border:4px solid var(--frame);border-radius:0;background:var(--frame);box-shadow:6px 6px 0 var(--line);isolation:isolate;overflow:hidden}.hero-art{position:absolute;inset:0;min-height:100%;max-height:none;background:var(--scene) center/cover no-repeat;filter:none;z-index:-2}.welcome:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#181411c9 0%,#18141174 38%,transparent 76%),linear-gradient(0deg,#18141185,transparent 38%);z-index:-1;pointer-events:none}.welcome-copy{padding:clamp(24px,5vw,60px);width:min(100%,650px);color:#fff5df}.welcome .eyebrow{color:#ffe0a0}.welcome .profile h1,.welcome .profile p{color:#fff5df;text-shadow:2px 2px #35261d}.welcome .banner{margin:18px 0 12px}.avatar{border-radius:0;border:3px solid #ffeac9;width:64px;height:64px;box-shadow:3px 3px #34251e}.cafe-sign{position:absolute;top:18px;right:18px;color:#fff3ce;background:#273d2d;border:2px solid #d7b274;padding:6px 12px;box-shadow:3px 3px #191713;font:700 12px/1.5 monospace;letter-spacing:1px}.cafe-sign:before{content:'● ';color:#d0e8a1}
+.welcome{position:relative;display:flex;min-height:clamp(340px,45vw,520px);align-items:flex-end;border:4px solid var(--frame);border-radius:0;background:var(--frame);box-shadow:6px 6px 0 var(--line);isolation:isolate;overflow:hidden}.hero-art{position:absolute;inset:0;min-height:100%;max-height:none;background:var(--scene) center/cover no-repeat;filter:none;z-index:-2}.welcome:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#181411c9 0%,#18141174 38%,transparent 76%),linear-gradient(0deg,#18141185,transparent 38%);z-index:-1;pointer-events:none}.welcome-copy{padding:clamp(24px,5vw,60px);width:min(100%,650px);color:#fff5df}.welcome .eyebrow{color:#ffe0a0}.welcome .profile h1,.welcome .profile p{color:#fff5df;text-shadow:2px 2px #35261d}.welcome .banner{margin:18px 0 12px}.avatar{border-radius:50%;border:3px solid #ffeac9;width:64px;height:64px;object-fit:cover;box-shadow:0 3px 8px #34251e99}.cafe-sign{position:absolute;top:18px;right:18px;color:#fff3ce;background:#273d2d;border:2px solid #d7b274;padding:6px 12px;box-shadow:3px 3px #191713;font:700 12px/1.5 monospace;letter-spacing:1px}.cafe-sign:before{content:'● ';color:#d0e8a1}
 .cafe-controls{max-width:1160px;margin:22px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.cafe-panel{background:var(--cream);border:2px solid var(--frame);box-shadow:3px 3px 0 var(--line);padding:18px}.cafe-panel h2{font-size:20px;margin:2px 0 12px;color:var(--coffee)}.theme-options,.drink-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cafe-panel button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);cursor:pointer;padding:6px;min-width:0;line-height:1.4;transition:transform .15s}.cafe-panel button:hover{transform:translateY(-2px)}.cafe-panel button[aria-pressed=true]{outline:2px solid var(--coffee);outline-offset:1px;background:var(--sky)}.theme-options img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;margin-bottom:6px}.drink-options img{height:70px;width:100%;object-fit:contain;display:block;margin-bottom:3px;image-rendering:auto}.drink-options .no-drink{display:flex;align-items:center;justify-content:center;flex-direction:column}.no-drink span:first-child{font-size:26px;line-height:70px}.cafe-panel .eyebrow{font-family:monospace}.cafe-panel p{font-size:12px;margin-top:10px}.room-menu a{background:var(--cream)!important;border:2px solid var(--frame);box-shadow:3px 3px 0 var(--line);min-height:140px;border-radius:0}.room-menu a:hover,.room-menu a:focus-visible{background:var(--sky)!important}.room-menu a.active-room{background:var(--sky)!important;box-shadow:inset 0 -4px var(--accent),3px 3px var(--line)}.room-menu strong{font-size:40px}.menu-heading h2{font-size:28px}.section{border:2px solid var(--frame);border-radius:0;box-shadow:4px 4px var(--line)}.section:hover{box-shadow:4px 4px var(--line)}#wen{background:var(--cream);border-left:8px double var(--frame)}#gallery .gallery-item{background:var(--cream);border-color:var(--line)}#shiContent .gallery-item{background:var(--paper);border-bottom-color:var(--coffee)}#yu .download-section{background:var(--paper)}#yinContent button{background:var(--paper)!important}#yinContent button:nth-child(2){background:var(--sky)!important}#yinContent button:nth-child(3){background:var(--paper)!important}.contact-section{border-top:2px dashed var(--line)}
 .cafe-companion{position:fixed;right:18px;bottom:16px;z-index:45;display:flex;align-items:center;gap:4px;padding:4px 10px 4px 2px;background:var(--cream);border:2px solid var(--frame);box-shadow:3px 3px var(--line);max-width:calc(100vw - 36px)}.cafe-companion[hidden]{display:none}.cafe-cup{position:relative;width:78px;height:68px}.cafe-cup img{width:100%;height:100%;object-fit:contain}.cafe-companion small{display:block;color:var(--muted);font-size:10px}.cafe-companion strong{font-size:13px}.cafe-companion button{background:none;border:0;color:var(--coffee);cursor:pointer;padding:8px;font-size:18px}.steam{position:absolute;top:0;left:43%;width:5px;height:21px;border-left:2px solid var(--muted);border-radius:50%;opacity:0;animation:steam 3s infinite}.steam:nth-child(2){left:55%;animation-delay:1s}.cafe-cup[data-drink="matcha"] .steam{display:none}@keyframes steam{0%{transform:translateY(8px);opacity:0}45%{opacity:.5}100%{transform:translateY(-19px) translateX(5px);opacity:0}}html[data-evening="true"] .hero-art{filter:brightness(.78) saturate(.85)}.cafe-clock{font:12px monospace;color:#ffe2ab;margin-top:12px}.cafe-panel button:focus-visible,.cafe-companion button:focus-visible{outline:3px solid var(--coffee)}
 @media(max-width:1200px){.cafe-controls{margin-left:20px;margin-right:20px}}@media(max-width:760px){.welcome{min-height:360px;display:flex}.hero-art{min-height:100%;max-height:none;background-position:center}.welcome:before{background:linear-gradient(0deg,#181411db 0%,#18141155 70%,transparent)}.welcome-copy{padding:24px}.cafe-controls{grid-template-columns:1fr;gap:12px}.cafe-panel{padding:12px}.cafe-sign{top:10px;right:10px}.room-menu a{min-height:100px}.cafe-companion{right:10px;bottom:10px}.cafe-cup{width:56px;height:50px}.cafe-companion strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.steam{animation:none}}
 </style>
+<style>
+#guestbook{max-width:1160px;margin:38px auto;padding:clamp(18px,4vw,38px);background:var(--cream);border:2px solid var(--frame);box-shadow:4px 4px var(--line);scroll-margin-top:90px}#guestbook h2{font-size:30px;color:var(--coffee);margin:4px 0 8px}#guestbook .guest-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:20px}#guestbook label{display:block;color:var(--coffee);font-size:14px;margin:8px 0 4px}#guestbook input,#guestbook textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:10px;border-radius:0}#guestbook textarea{min-height:120px;resize:vertical}#guestbook button{font:inherit;background:var(--frame);color:var(--cream);border:0;padding:10px 20px;cursor:pointer;margin-top:12px}#guestbook button:disabled{opacity:.55;cursor:not-allowed}#guestbook .guest-note{padding:12px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}#guestbook .guest-note p{white-space:pre-wrap;color:var(--ink)}#guestbook .guest-note time{display:block;font-size:12px;color:var(--muted)}#guestbook .guest-status{font-size:13px;margin-top:8px}#guestbook .guest-trap{position:absolute;left:-10000px} @media(max-width:1200px){#guestbook{margin-left:20px;margin-right:20px}}@media(max-width:760px){#guestbook .guest-grid{grid-template-columns:1fr}.site-header nav{gap:8px;font-size:15px}.site-header{flex-wrap:wrap;gap:8px}}
+</style>
+<style>
+.welcome .banner{position:relative;display:flex;flex-direction:column;align-items:center;width:84px;margin:18px 0 14px;isolation:isolate;overflow:visible}
+.welcome .banner .avatar{display:block;flex:none;border-radius:50%;width:76px;height:76px;border:3px solid #ffeac9;box-shadow:0 0 0 2px #392820,0 4px 10px #18141199}
+.host-bow{position:absolute;width:42px;height:24px;top:62px;left:50%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 1px #181411aa);pointer-events:none}
+.host-label{display:block;margin-top:12px;padding:3px 6px;white-space:nowrap;background:#fff0d6;color:#38291f;border:1px solid #392820;box-shadow:2px 2px 0 #18141199;font:700 10px/1.4 monospace;letter-spacing:.04em}
+</style>
 </head>
 <body>
     <!-- 头部横幅 -->
-    <header class="site-header"><a class="brand" href="#home">picoffee<span>.</span></a><nav aria-label="栏目导航"><a href="#yu">语</a><a href="#wen">文</a><a href="#hua">画</a><a href="#yin">音</a><a href="#shi">汉</a></nav></header>
+    <header class="site-header"><a class="brand" href="#home">picoffee<span>.</span></a><nav aria-label="栏目导航"><a href="#yu">语</a><a href="#wen">文</a><a href="#hua">画</a><a href="#yin">音</a><a href="#shi">汉</a><a href="#guestbook">留言</a></nav></header>
     <div class="welcome" id="home"><span class="cafe-sign">OPEN / 营业中</span><div class="welcome-copy"><span class="eyebrow">PICOFFEE / PERSONAL CAFÉ</span><div class="banner">
         
         <img class="avatar" src="images/icon (2).png" alt="头像" />
+        <svg class="host-bow" viewBox="0 0 48 27" aria-hidden="true" focusable="false"><path d="M22 10 5 3 3 23 22 17 M26 10 43 3 45 23 26 17" fill="#25201e" stroke="#ffeac9" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 8 19 13 8 18 M40 8 29 13 40 18" fill="none" stroke="#746057" stroke-width="1.5"/><rect x="19" y="9" width="10" height="10" rx="2" fill="#302724" stroke="#ffeac9" stroke-width="2"/></svg>
+        <span class="host-label">店主 / OWNER</span>
     </div>
 
     <!-- 个人简介 -->
@@ -832,6 +843,37 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
                            <div class="caption">创作于: 2025-10-31</div>
                            <div>万圣节当然要吃点好的~</div>
                           </div>
+                <div class="year-section" id="year-2026"><h3>2026</h3></div>
+                <div class="gallery-item">
+                    <img loading="lazy" decoding="async" src="画/2026/01.png" alt="2026年画作01" onclick="showPreview(this.src, this.parentElement)" />
+                    <div class="caption">创作于: 2026-02-23</div>
+                    <div>开学哄自己画的。真的很想埋老婆的胸充电（真实想法的复现）</div>
+                </div>
+                <div class="gallery-item">
+                    <img loading="lazy" decoding="async" src="画/2026/02.jpg" alt="2026年画作02" onclick="showPreview(this.src, this.parentElement)" />
+                    <div class="caption">创作于: 2026-07-26</div>
+                    <div>复健了也只能画这种发不出来的东西……主包真的是黄色脑袋</div>
+                </div>
+                <div class="gallery-item">
+                    <img loading="lazy" decoding="async" src="画/2026/03.jpg" alt="2026年画作03" onclick="showPreview(this.src, this.parentElement)" />
+                    <div class="caption">创作于: 2026-08-01</div>
+                    <div>又是发不出来的东西，参考图都是直接上黄色网站找的</div>
+                </div>
+                <div class="gallery-item">
+                    <img loading="lazy" decoding="async" src="画/2026/04.jpg" alt="2026年画作04" onclick="showPreview(this.src, this.parentElement)" />
+                    <div class="caption">创作于: 2026-09-28</div>
+                    <div>结婚二周年纪念日，有参考照片，画了温泉小情侣~怎么感觉今年尺度这么大（明明去年挺纯爱的）</div>
+                </div>
+                <div class="gallery-item">
+                    <img loading="lazy" decoding="async" src="画/2026/05.jpg" alt="2026年画作05" onclick="showPreview(this.src, this.parentElement)" />
+                    <div class="caption">创作于: 2026-10-01</div>
+                    <div>一夜刷完狼与香辛料有感。</div>
+                </div>
+                <div class="gallery-item">
+                    <img loading="lazy" decoding="async" src="画/2026/06.jpg" alt="2026年画作06" onclick="showPreview(this.src, this.parentElement)" />
+                    <div class="caption">创作于: 2026-11-01</div>
+                    <div>万圣节快乐~今年是一个拉郎组合，吸血鬼伯爵×僵尸新娘，其实意外的豪克哦╰(*°▽°*)╯</div>
+                </div>
                   </div>
           </div>
 
@@ -1207,6 +1249,7 @@ function updateComicPage() {
         <button onclick="nextComicPage()" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.3); border: none; width: 50px; height: 80px; color: white; font-size: 24px; cursor: pointer; border-radius: 4px;">→</button>
     </div>
 
+<section id="guestbook" aria-labelledby="guest-title"><div class="eyebrow">GUESTBOOK / 咖啡馆留言簿</div><h2 id="guest-title">给咖啡馆留张便签吧</h2><p>有什么想说的都可以留在这里，欢迎随便骚扰店主(｡・ω・｡)</p><div class="guest-grid"><form id="guest-form"><label for="guest-name">昵称（可不填）</label><input id="guest-name" maxlength="40" placeholder="匿名访客"><label for="guest-text">留言</label><textarea id="guest-text" maxlength="1000" required placeholder="想说些什么……"></textarea><div class="guest-trap" aria-hidden="true"><label for="guest-website">请留空</label><input id="guest-website" tabindex="-1" autocomplete="off"></div><p class="guest-status">留言审核后公开，请勿填写私人联系方式。</p><button id="guest-send" type="submit" disabled>留下便签</button><p id="guest-status" class="guest-status" role="status">正在连接留言簿……</p></form><div><h3>访客便签</h3><div id="guest-list" aria-live="polite"></div></div></div></section>
     <!-- 联系方式 -->
     <div class="contact-section">
         <div class="contact-item">
@@ -1527,6 +1570,9 @@ function clock(){const d=new Date(),h=d.getHours();document.documentElement.data
 function room(){document.querySelectorAll('.room-menu a').forEach(a=>a.classList.toggle('active-room',a.hash===location.hash))}
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>theme(b.dataset.themeChoice)));document.querySelectorAll('[data-drink-choice]').forEach(b=>b.addEventListener('click',()=>drink(b.dataset.drinkChoice)));document.getElementById('cafe-clear').addEventListener('click',()=>drink('none'));theme(read('theme'));drink(read('drink'));clock();setInterval(clock,30000);room();window.addEventListener('hashchange',room);
 })();
+</script>
+<script>
+(()=>{const form=document.getElementById('guest-form'),status=document.getElementById('guest-status'),list=document.getElementById('guest-list'),send=document.getElementById('guest-send');const endpoint='/api/guestbook';async function load(){try{const r=await fetch(endpoint,{cache:'no-store'});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.messages))throw Error();list.replaceChildren();for(const m of data.messages){const a=document.createElement('article');a.className='guest-note';const n=document.createElement('strong');n.textContent=m.name;const t=document.createElement('time');t.textContent=new Date(m.created_at).toLocaleString('zh-CN');const p=document.createElement('p');p.textContent=m.message;a.append(n,t,p);list.append(a)}if(!data.messages.length)list.textContent='还没有公开便签，欢迎成为第一位访客。';send.disabled=false;status.textContent='';}catch(e){send.disabled=true;status.textContent='留言服务暂未启用或连接失败，其他栏目仍可正常使用。';list.textContent='暂时无法读取留言。'}}form.addEventListener('submit',async e=>{e.preventDefault();send.disabled=true;status.textContent='正在提交……';try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('guest-name').value,message:document.getElementById('guest-text').value,website:document.getElementById('guest-website').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'提交失败');form.reset();status.textContent='便签已提交，等待店主审核。'}catch(e){status.textContent=e.message||'提交失败，请稍后重试。'}finally{send.disabled=false}});if(location.protocol==='file:'){status.textContent='本地预览：部署并启用留言服务后即可提交。';list.textContent='上线后显示公开便签。'}else load();})();
 </script>
 </body>
 </html>
