@@ -1,0 +1,10 @@
+/* Only the artwork gallery; retain theme colors and natural image proportions. */
+#gallery { display: block !important; }
+#gallery .year-section { margin: 32px 0 16px; }
+#gallery .gallery-year-grid { --masonry-gap: 18px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--masonry-gap); align-items: start; }
+#gallery .gallery-year-grid.is-masonry { grid-auto-rows: 1px; row-gap: 0; }
+#gallery .gallery-item { box-sizing: border-box; min-width: 0; align-self: start; padding: 10px; background: var(--cream, #fffaf0); border: 1px solid var(--line, #c9b79b); box-shadow: 2px 2px 0 color-mix(in srgb,var(--line,#c9b79b) 30%,transparent); }
+#gallery .gallery-item img { display: block; width: 100%; max-width: none; height: auto; aspect-ratio: auto; object-fit: contain; background: transparent; border: 0; padding: 0; box-shadow: none; border-radius: 0; }
+#gallery .gallery-item .caption { margin: 10px 0 4px; }
+@media(max-width:1000px){#gallery .gallery-year-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:760px){#gallery .gallery-year-grid{--masonry-gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));}#gallery .gallery-item{padding:7px;}}
