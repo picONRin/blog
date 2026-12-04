@@ -1,0 +1,10 @@
+
+(()=>{
+const form=document.getElementById('guest-form'),status=document.getElementById('guest-status'),list=document.getElementById('guest-list'),send=document.getElementById('guest-send'),retry=document.getElementById('guest-retry');
+const endpoint='/api/guestbook';
+async function call(options={}){const r=await fetch(endpoint,{cache:'no-store',...options});if(!r.headers.get('content-type')?.includes('application/json'))throw Error('留言服务尚未部署。');const d=await r.json();if(!r.ok)throw Error(d.error||'连接失败，请稍后重试。');return d;}
+async function load(){send.disabled=true;retry.hidden=true;status.textContent='正在连接留言簿……';try{const d=await call();if(!Array.isArray(d.messages))throw Error('留言数据格式异常。');list.replaceChildren();for(const m of d.messages){const a=document.createElement('article');a.className='guest-note';const n=document.createElement('strong');n.textContent=m.name;const t=document.createElement('time');t.dateTime=m.created_at;t.textContent=new Date(m.created_at).toLocaleString('zh-CN');const p=document.createElement('p');p.textContent=m.message;a.append(n,t,p);list.append(a);}if(!d.messages.length)list.textContent='还没有公开便签，欢迎成为第一位访客。';send.disabled=false;status.textContent='';}catch(e){status.textContent=e.message||'连接失败。';list.textContent='暂时无法读取留言。';retry.hidden=false;}}
+retry.addEventListener('click',load);
+form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled)return;const name=document.getElementById('guest-name').value.trim(),message=document.getElementById('guest-text').value.trim();if(!message){status.textContent='请输入留言。';return;}send.disabled=true;status.textContent='正在提交……';try{await call({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,message,website:document.getElementById('guest-website').value})});form.reset();status.textContent='便签已提交，等待店主审核。';}catch(e){status.textContent=e.message||'提交失败，请稍后重试。';}finally{send.disabled=false;}});
+if(location.protocol==='file:'){status.textContent='本地预览：上线并连接数据库后即可留言。';list.textContent='上线后显示公开便签。';}else load();
+})();

@@ -1,0 +1,295 @@
+
+        * {
+            box-sizing: border-box;
+            margin: 0; 
+            padding: 0;
+        }
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background-color: #f2f2f2;
+            color: #333;
+            padding-bottom: 100px;
+        }
+        .banner {
+            position: relative;
+            width: 100%;
+            max-width: 100vw;
+        }
+        .banner img.background {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .avatar {
+            width: 120px; 
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            background-color: white;
+        }
+        .profile {
+            margin-top: 70px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+        p {
+            color: #666;
+            font-size: 16px;
+        }
+        .sections {
+            max-width: 1200px;
+            margin: 40px auto 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding: 0 10px;
+        }
+        .section {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .section h2 {
+            font-size: 20px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+        .section p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* 核心：画作展示区 - 强制一行5个 */
+        .gallery {
+            margin-top: 15px;
+            display: grid; /* 使用grid布局确保严格对齐 */
+            grid-template-columns: repeat(5, 1fr); /* 固定5列 */
+            gap: 15px; /* 列与列之间的间距 */
+            width: 100%;
+        }
+        /* 年份标题单独占满一行 */
+        .year-section {
+            grid-column: 1 / -1; /* 从第1列到最后一列 */
+            margin: 20px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .year-section h3 {
+            font-size: 18px;
+            color: #333;
+            text-align: left;
+        }
+        /* 画作项样式 */
+        .gallery-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 5px;
+        }
+        .gallery-item img {
+            width: 100%;
+            max-width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .caption {
+            font-size: 12px;
+            color: #777;
+            margin-top: 6px;
+            margin-bottom: 4px;
+            width: 100%;
+        }
+        .gallery-item div:not(.caption) {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        /* 全屏预览层（修改后：增加翻页按钮和图片信息） */
+        #previewOverlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            cursor: default; /* 取消整体点击关闭，改用关闭按钮 */
+        }
+        #previewOverlay img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 8px;
+        }
+        /* 预览层翻页按钮 */
+        #prevBtn, #nextBtn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 50%;
+            display: none; /* 默认隐藏，有多个图片时显示 */
+        }
+        #prevBtn {
+            left: 20px;
+        }
+        #nextBtn {
+            right: 20px;
+        }
+        /* 预览层关闭按钮 */
+        #closeBtn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        /* 预览层图片信息 */
+        #imageInfo {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* 联系方式 */
+        .contact-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: flex;
+            gap: 20px 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            color: #333;
+            gap: 8px;
+        }
+        .contact-item img {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* PDF查看器样式 */
+        #pdfViewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 10000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .pdf-container {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            height: 90%;
+            display: flex;
+            flex-direction: column;
+        }
+        .pdf-header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+        .pdf-header h3 {
+            margin: 0;
+            color: #333;
+        }
+        .pdf-header button {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #pdfFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 小屏幕适配：自动减少列数但保持均匀 */
+        @media (max-width: 900px) {
+            .gallery {
+                grid-template-columns: repeat(4, 1fr); /* 4列 */
+            }
+        }
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr); /* 3列 */
+            }
+        }
+        @media (max-width: 500px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr); /* 2列 */
+            }
+        }
+    
+/* Picoffee — coffeehouse edition: all assets remain at their original paths. */
+:root{--paper:#f6f1e7;--cream:#fffaf1;--ink:#342b25;--muted:#78685a;--line:#ded2c1;--coffee:#724d39;--green:#485b48;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+html{scroll-behavior:smooth;scroll-padding-top:92px}body{background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif;padding:0 0 36px;line-height:1.65}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:3px solid #a77a4e;outline-offset:4px}p{color:var(--muted)}h1,h2,h3{font-family:var(--serif)}
+.site-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,calc((100vw - 1160px)/2));background:#f6f1e7f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.brand{font:700 32px/1 Georgia,serif;letter-spacing:-2px}.brand span{color:#a66e4d}.site-header nav{display:flex;gap:clamp(10px,3vw,36px);font-family:var(--serif);font-size:19px}.site-header nav a:hover{color:#a66e4d}.site-header nav a[aria-current]{color:var(--coffee);text-decoration:underline;text-underline-offset:7px}
+.welcome{max-width:1160px;margin:36px auto 0;min-height:340px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--cream);overflow:hidden;border-radius:4px 80px 4px 4px}.welcome-copy{padding:clamp(26px,5vw,64px);display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--coffee)}.banner{width:76px;margin:22px 0 10px}.banner img.background{display:none}.avatar{position:static;transform:none;width:76px;height:76px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.profile{margin:0;padding:0;text-align:left}.profile h1{font-size:clamp(27px,4vw,46px);line-height:1.25;letter-spacing:-.035em;margin-bottom:14px}.profile p{font-size:15px}.hero-art{min-height:240px;background:linear-gradient(145deg,#452a2140,#a5805433),url('../images/2021.8.6.png') center/cover no-repeat;background-color:#b29a7b;filter:saturate(.72)}
+.menu-heading{max-width:1160px;margin:40px auto 14px}.menu-heading h2{font-size:27px;font-weight:400}.room-menu{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.room-menu a{display:flex;flex-direction:column;min-height:156px;padding:17px 19px;background:var(--cream);border:1px solid var(--line);transition:transform .2s,background .2s}.room-menu a:hover{transform:translateY(-4px);background:#f0e4d3}.room-menu small{font-size:9px;letter-spacing:.12em;color:var(--muted)}.room-menu strong{font:400 45px/1.5 var(--serif);color:var(--coffee)}.room-menu span{font-size:13px;margin-top:auto}.room-menu a:nth-child(3){background:#dfe5d8}.room-menu a:nth-child(4){background:#e6dce0}.room-menu a:nth-child(5){background:#e9dccb}
+.sections{max-width:1160px;margin:36px auto;display:block;padding:0}.section{display:none;background:var(--cream);border:1px solid var(--line);border-radius:4px;box-shadow:none;padding:clamp(20px,4vw,48px);cursor:default;text-align:left;animation:appear .22s ease}.section.active{display:block}.section:hover{transform:none;box-shadow:none}.section h2{font-size:42px;font-weight:400;color:var(--coffee);margin-bottom:2px}.section>p{font-size:14px;margin-bottom:24px}.room-toggle{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}.room-toggle::after{content:' −';font:16px sans-serif;color:var(--muted);vertical-align:middle}.room-toggle[aria-expanded=false]::after{content:' +'}.section h3{font-family:var(--serif)}
+#yuContent{background:transparent!important;padding:0!important}#yu .download-section{background:#f0e8da;border:1px solid var(--line)!important;border-radius:3px!important}#yu .download-section button{background:var(--green)!important;border-radius:4px!important}#wen{min-height:230px;background:linear-gradient(90deg,#fffaf1 0%,#fffaf1 96%,#e7d8c3 96%);border-left:5px solid #a88c68}
+#gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}#gallery .year-section{border-bottom:1px solid var(--line);margin:22px 0 0}#gallery .year-section h3{font:400 34px Georgia,serif;color:var(--coffee)}#gallery .gallery-item{padding:10px;background:#fffdf8;border:1px solid var(--line);align-items:stretch;text-align:left}#gallery .gallery-item img{max-width:none;height:auto;aspect-ratio:4/5;object-fit:contain;background:#eee8de;box-shadow:none;border-radius:0}#gallery .gallery-item img:hover{transform:none;filter:brightness(.96)}.caption{color:var(--muted);font-size:11px;margin:10px 0 4px}.gallery-item div:not(.caption){line-height:1.65;overflow-wrap:anywhere}
+#yinContent{background:transparent!important;padding:0!important;display:flex;gap:12px!important;justify-content:flex-start!important}#yinContent button{position:relative;max-width:none!important;width:auto!important;flex:1 1 180px;background:#e4ddd2!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--line)!important;border-radius:3px!important;padding:28px 16px!important;text-align:left!important}#yinContent button::before{content:'♫';display:block;font:34px Georgia,serif;margin-bottom:18px;color:var(--coffee)}#yinContent button:nth-child(2){background:#dce5dd!important}#yinContent button:nth-child(3){background:#e2dce7!important}
+#shiContent{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}#shiContent .gallery-item{background:#eee3d2;border-bottom:5px solid #a3896c;padding:20px 12px}#shiContent .gallery-item>div:first-child{max-width:190px!important;border-radius:2px!important;box-shadow:4px 5px 0 #c7b69f!important}#shiContent .gallery-item img{border-radius:0}
+.contact-section{max-width:1160px;margin:48px auto 0;border-top:1px solid var(--line);padding:24px 10px;gap:16px 28px}.contact-item{color:var(--muted);font-size:13px}.contact-item img{width:20px;height:20px}#previewOverlay{background:#241d18f5}#previewOverlay img{max-width:calc(100% - 100px);max-height:73vh;object-fit:contain;border-radius:0}#imageInfo{max-width:85%;max-height:18vh;overflow:auto;font-size:13px;bottom:12px}#comicImage{max-width:calc(100% - 100px)!important;max-height:78vh!important;object-fit:contain}#pdfViewer .pdf-container{width:96%;height:92%;border-radius:4px}#pdfViewer button,#comicViewer button[onclick="closeComicViewer()"]{background:var(--coffee)!important}#comicViewer>div:first-child{gap:10px;flex-wrap:wrap;padding:12px!important}#comicViewer #comicTitle{font-size:16px}
+@keyframes appear{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:1200px){.welcome,.menu-heading,.room-menu,.sections{margin-left:20px;margin-right:20px}}@media(max-width:760px){.welcome{grid-template-columns:1fr;margin-top:18px;border-radius:4px 36px 4px 4px}.hero-art{min-height:180px;max-height:230px}.room-menu{grid-template-columns:repeat(2,1fr)}.room-menu a{min-height:112px}.room-menu a:nth-child(3){grid-column:1/-1}.room-menu strong{font-size:34px}.site-header{padding:12px 16px}.brand{font-size:25px}.site-header nav{gap:14px;font-size:17px}#gallery,#shiContent{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.section{padding:18px}.section h2{font-size:34px}.contact-section{margin:24px 20px}#prevBtn,#nextBtn,#comicViewer>button{width:36px!important;left:auto}#prevBtn,#comicViewer>button[onclick="prevComicPage()"]{left:4px!important}#nextBtn,#comicViewer>button[onclick="nextComicPage()"]{right:4px!important}#previewOverlay img,#comicImage{max-width:calc(100% - 78px)!important}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+

@@ -1,0 +1,5 @@
+
+.welcome .banner{position:relative;display:flex;flex-direction:column;align-items:center;width:84px;margin:18px 0 14px;isolation:isolate;overflow:visible}
+.welcome .banner .avatar{display:block;flex:none;border-radius:50%;width:76px;height:76px;border:3px solid #ffeac9;box-shadow:0 0 0 2px #392820,0 4px 10px #18141199}
+.host-bow{position:absolute;width:42px;height:24px;top:62px;left:50%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 1px #181411aa);pointer-events:none}
+.host-label{display:block;margin-top:12px;padding:3px 6px;white-space:nowrap;background:#fff0d6;color:#38291f;border:1px solid #392820;box-shadow:2px 2px 0 #18141199;font:700 10px/1.4 monospace;letter-spacing:.04em}

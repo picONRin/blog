@@ -1,0 +1,12 @@
+
+#yu .usage-guide {margin-top:20px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--coffee);border-radius:3px;text-align:left}
+#yuContent h3,#yuContent h4 {color:var(--coffee)!important}
+#yuContent p,#yuContent li,#yuContent ul,#yuContent ol {color:var(--ink)!important}
+#yu .download-section {background:var(--paper);color:var(--ink)}
+#yu .download-section button {background:var(--green)!important;color:var(--cream)!important}
+#wen .reading-entry {border:1px solid var(--line);border-radius:3px}
+
+#yu .project-note{margin:14px 0 22px;padding:8px 16px;background:transparent;border:0;border-left:2px solid var(--coffee);border-radius:0;text-align:left;overflow-wrap:anywhere}
+#yu .project-note p,#yu .project-note li{color:var(--muted)!important;line-height:1.8}
+#yu .project-note h4{font-weight:600;margin-bottom:8px}
+#yu .download-section{overflow-wrap:anywhere}

@@ -4,349 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>我的个人小站</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0; 
-            padding: 0;
-        }
-        body {
-            font-family: "Segoe UI", sans-serif;
-            background-color: #f2f2f2;
-            color: #333;
-            padding-bottom: 100px;
-        }
-        .banner {
-            position: relative;
-            width: 100%;
-            max-width: 100vw;
-        }
-        .banner img.background {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        .avatar {
-            width: 120px; 
-            height: 120px;
-            border-radius: 50%;
-            border: 5px solid white;
-            position: absolute;
-            bottom: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            background-color: white;
-        }
-        .profile {
-            margin-top: 70px;
-            padding: 0 20px;
-            text-align: center;
-        }
-        h1 {
-            font-size: 26px;
-            margin-bottom: 5px;
-        }
-        p {
-            color: #666;
-            font-size: 16px;
-        }
-        .sections {
-            max-width: 1200px;
-            margin: 40px auto 60px;
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            padding: 0 10px;
-        }
-        .section {
-            background-color: white;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            border-radius: 8px;
-            padding: 20px;
-            width: 100%;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-align: center;
-        }
-        .section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        }
-        .section h2 {
-            font-size: 20px;
-            color: #222;
-            margin-bottom: 10px;
-        }
-        .section p {
-            font-size: 14px;
-            color: #555;
-        }
+    <link rel="stylesheet" href="css/style.css">
 
-        /* 核心：画作展示区 - 强制一行5个 */
-        .gallery {
-            margin-top: 15px;
-            display: grid; /* 使用grid布局确保严格对齐 */
-            grid-template-columns: repeat(5, 1fr); /* 固定5列 */
-            gap: 15px; /* 列与列之间的间距 */
-            width: 100%;
-        }
-        /* 年份标题单独占满一行 */
-        .year-section {
-            grid-column: 1 / -1; /* 从第1列到最后一列 */
-            margin: 20px 0 10px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid #eee;
-        }
-        .year-section h3 {
-            font-size: 18px;
-            color: #333;
-            text-align: left;
-        }
-        /* 画作项样式 */
-        .gallery-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 5px;
-        }
-        .gallery-item img {
-            width: 100%;
-            max-width: 120px;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-            cursor: pointer;
-        }
-        .gallery-item img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        .caption {
-            font-size: 12px;
-            color: #777;
-            margin-top: 6px;
-            margin-bottom: 4px;
-            width: 100%;
-        }
-        .gallery-item div:not(.caption) {
-            font-size: 13px;
-            color: #444;
-            line-height: 1.5;
-        }
-
-        /* 全屏预览层（修改后：增加翻页按钮和图片信息） */
-        #previewOverlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.7);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            cursor: default; /* 取消整体点击关闭，改用关闭按钮 */
-        }
-        #previewOverlay img {
-            max-width: 90%;
-            max-height: 80%;
-            border-radius: 8px;
-        }
-        /* 预览层翻页按钮 */
-        #prevBtn, #nextBtn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.5);
-            color: white;
-            border: none;
-            width: 50px;
-            height: 50px;
-            font-size: 24px;
-            cursor: pointer;
-            border-radius: 50%;
-            display: none; /* 默认隐藏，有多个图片时显示 */
-        }
-        #prevBtn {
-            left: 20px;
-        }
-        #nextBtn {
-            right: 20px;
-        }
-        /* 预览层关闭按钮 */
-        #closeBtn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(0,0,0,0.5);
-            color: white;
-            border: none;
-            width: 30px;
-            height: 30px;
-            font-size: 20px;
-            cursor: pointer;
-            border-radius: 50%;
-        }
-        /* 预览层图片信息 */
-        #imageInfo {
-            position: absolute;
-            bottom: 20px;
-            color: white;
-            background: rgba(0,0,0,0.5);
-            padding: 8px 15px;
-            border-radius: 4px;
-            text-align: center;
-        }
-
-        /* 联系方式 */
-        .contact-section {
-            max-width: 1200px;
-            margin: 40px auto;
-            display: flex;
-            gap: 20px 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-            padding: 0 10px;
-        }
-        .contact-item {
-            display: flex;
-            align-items: center;
-            font-size: 15px;
-            color: #333;
-            gap: 8px;
-        }
-        .contact-item img {
-            width: 24px;
-            height: 24px;
-        }
-
-        /* PDF查看器样式 */
-        #pdfViewer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.9);
-            z-index: 10000;
-            display: none;
-            justify-content: center;
-            align-items: center;
-        }
-        .pdf-container {
-            background: white;
-            border-radius: 8px;
-            width: 90%;
-            height: 90%;
-            display: flex;
-            flex-direction: column;
-        }
-        .pdf-header {
-            padding: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-        }
-        .pdf-header h3 {
-            margin: 0;
-            color: #333;
-        }
-        .pdf-header button {
-            background: #ff5252;
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        #pdfFrame {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* 小屏幕适配：自动减少列数但保持均匀 */
-        @media (max-width: 900px) {
-            .gallery {
-                grid-template-columns: repeat(4, 1fr); /* 4列 */
-            }
-        }
-        @media (max-width: 768px) {
-            .gallery {
-                grid-template-columns: repeat(3, 1fr); /* 3列 */
-            }
-        }
-        @media (max-width: 500px) {
-            .gallery {
-                grid-template-columns: repeat(2, 1fr); /* 2列 */
-            }
-        }
-    
-/* Picoffee — coffeehouse edition: all assets remain at their original paths. */
-:root{--paper:#f6f1e7;--cream:#fffaf1;--ink:#342b25;--muted:#78685a;--line:#ded2c1;--coffee:#724d39;--green:#485b48;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
-html{scroll-behavior:smooth;scroll-padding-top:92px}body{background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif;padding:0 0 36px;line-height:1.65}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,img[tabindex]:focus-visible{outline:3px solid #a77a4e;outline-offset:4px}p{color:var(--muted)}h1,h2,h3{font-family:var(--serif)}
-.site-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,calc((100vw - 1160px)/2));background:#f6f1e7f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.brand{font:700 32px/1 Georgia,serif;letter-spacing:-2px}.brand span{color:#a66e4d}.site-header nav{display:flex;gap:clamp(10px,3vw,36px);font-family:var(--serif);font-size:19px}.site-header nav a:hover{color:#a66e4d}.site-header nav a[aria-current]{color:var(--coffee);text-decoration:underline;text-underline-offset:7px}
-.welcome{max-width:1160px;margin:36px auto 0;min-height:340px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--cream);overflow:hidden;border-radius:4px 80px 4px 4px}.welcome-copy{padding:clamp(26px,5vw,64px);display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--coffee)}.banner{width:76px;margin:22px 0 10px}.banner img.background{display:none}.avatar{position:static;transform:none;width:76px;height:76px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.profile{margin:0;padding:0;text-align:left}.profile h1{font-size:clamp(27px,4vw,46px);line-height:1.25;letter-spacing:-.035em;margin-bottom:14px}.profile p{font-size:15px}.hero-art{min-height:240px;background:linear-gradient(145deg,#452a2140,#a5805433),url('images/2021.8.6.png') center/cover no-repeat;background-color:#b29a7b;filter:saturate(.72)}
-.menu-heading{max-width:1160px;margin:40px auto 14px}.menu-heading h2{font-size:27px;font-weight:400}.room-menu{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.room-menu a{display:flex;flex-direction:column;min-height:156px;padding:17px 19px;background:var(--cream);border:1px solid var(--line);transition:transform .2s,background .2s}.room-menu a:hover{transform:translateY(-4px);background:#f0e4d3}.room-menu small{font-size:9px;letter-spacing:.12em;color:var(--muted)}.room-menu strong{font:400 45px/1.5 var(--serif);color:var(--coffee)}.room-menu span{font-size:13px;margin-top:auto}.room-menu a:nth-child(3){background:#dfe5d8}.room-menu a:nth-child(4){background:#e6dce0}.room-menu a:nth-child(5){background:#e9dccb}
-.sections{max-width:1160px;margin:36px auto;display:block;padding:0}.section{display:none;background:var(--cream);border:1px solid var(--line);border-radius:4px;box-shadow:none;padding:clamp(20px,4vw,48px);cursor:default;text-align:left;animation:appear .22s ease}.section.active{display:block}.section:hover{transform:none;box-shadow:none}.section h2{font-size:42px;font-weight:400;color:var(--coffee);margin-bottom:2px}.section>p{font-size:14px;margin-bottom:24px}.room-toggle{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}.room-toggle::after{content:' −';font:16px sans-serif;color:var(--muted);vertical-align:middle}.room-toggle[aria-expanded=false]::after{content:' +'}.section h3{font-family:var(--serif)}
-#yuContent{background:transparent!important;padding:0!important}#yu .download-section{background:#f0e8da;border:1px solid var(--line)!important;border-radius:3px!important}#yu .download-section button{background:var(--green)!important;border-radius:4px!important}#wen{min-height:230px;background:linear-gradient(90deg,#fffaf1 0%,#fffaf1 96%,#e7d8c3 96%);border-left:5px solid #a88c68}
-#gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}#gallery .year-section{border-bottom:1px solid var(--line);margin:22px 0 0}#gallery .year-section h3{font:400 34px Georgia,serif;color:var(--coffee)}#gallery .gallery-item{padding:10px;background:#fffdf8;border:1px solid var(--line);align-items:stretch;text-align:left}#gallery .gallery-item img{max-width:none;height:auto;aspect-ratio:4/5;object-fit:contain;background:#eee8de;box-shadow:none;border-radius:0}#gallery .gallery-item img:hover{transform:none;filter:brightness(.96)}.caption{color:var(--muted);font-size:11px;margin:10px 0 4px}.gallery-item div:not(.caption){line-height:1.65;overflow-wrap:anywhere}
-#yinContent{background:transparent!important;padding:0!important;display:flex;gap:12px!important;justify-content:flex-start!important}#yinContent button{position:relative;max-width:none!important;width:auto!important;flex:1 1 180px;background:#e4ddd2!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--line)!important;border-radius:3px!important;padding:28px 16px!important;text-align:left!important}#yinContent button::before{content:'♫';display:block;font:34px Georgia,serif;margin-bottom:18px;color:var(--coffee)}#yinContent button:nth-child(2){background:#dce5dd!important}#yinContent button:nth-child(3){background:#e2dce7!important}
-#shiContent{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}#shiContent .gallery-item{background:#eee3d2;border-bottom:5px solid #a3896c;padding:20px 12px}#shiContent .gallery-item>div:first-child{max-width:190px!important;border-radius:2px!important;box-shadow:4px 5px 0 #c7b69f!important}#shiContent .gallery-item img{border-radius:0}
-.contact-section{max-width:1160px;margin:48px auto 0;border-top:1px solid var(--line);padding:24px 10px;gap:16px 28px}.contact-item{color:var(--muted);font-size:13px}.contact-item img{width:20px;height:20px}#previewOverlay{background:#241d18f5}#previewOverlay img{max-width:calc(100% - 100px);max-height:73vh;object-fit:contain;border-radius:0}#imageInfo{max-width:85%;max-height:18vh;overflow:auto;font-size:13px;bottom:12px}#comicImage{max-width:calc(100% - 100px)!important;max-height:78vh!important;object-fit:contain}#pdfViewer .pdf-container{width:96%;height:92%;border-radius:4px}#pdfViewer button,#comicViewer button[onclick="closeComicViewer()"]{background:var(--coffee)!important}#comicViewer>div:first-child{gap:10px;flex-wrap:wrap;padding:12px!important}#comicViewer #comicTitle{font-size:16px}
-@keyframes appear{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:1200px){.welcome,.menu-heading,.room-menu,.sections{margin-left:20px;margin-right:20px}}@media(max-width:760px){.welcome{grid-template-columns:1fr;margin-top:18px;border-radius:4px 36px 4px 4px}.hero-art{min-height:180px;max-height:230px}.room-menu{grid-template-columns:repeat(2,1fr)}.room-menu a{min-height:112px}.room-menu a:nth-child(3){grid-column:1/-1}.room-menu strong{font-size:34px}.site-header{padding:12px 16px}.brand{font-size:25px}.site-header nav{gap:14px;font-size:17px}#gallery,#shiContent{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.section{padding:18px}.section h2{font-size:34px}.contact-section{margin:24px 20px}#prevBtn,#nextBtn,#comicViewer>button{width:36px!important;left:auto}#prevBtn,#comicViewer>button[onclick="prevComicPage()"]{left:4px!important}#nextBtn,#comicViewer>button[onclick="nextComicPage()"]{right:4px!important}#previewOverlay img,#comicImage{max-width:calc(100% - 78px)!important}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-
-</style>
-
-<style id="pixel-cafe">
-:root{--paper:#e8d9bd;--cream:#fff4dd;--ink:#34251e;--muted:#725943;--line:#bda17a;--coffee:#814d2d;--green:#526247;--accent:#d69748;--scene:url('images/cafe/复古风.webp');--frame:#483329;--sky:#f8ddaa}
-html[data-cafe="art"]{--paper:#dbe1d9;--cream:#f6f4e6;--ink:#263b3d;--muted:#526565;--line:#a1b3a5;--coffee:#355b64;--green:#536c47;--accent:#c58b45;--scene:url('images/cafe/艺术风.webp');--frame:#26363d;--sky:#e5eee2}
-html[data-cafe="simple"]{--paper:#e8dfd5;--cream:#fff9ef;--ink:#352b29;--muted:#75645c;--line:#bba89b;--coffee:#9c5141;--green:#52654c;--accent:#dca05e;--scene:url('images/cafe/简约风.webp');--frame:#403333;--sky:#f3e2cc}
-body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px,transparent 0.65px);background-size:7px 7px;padding-bottom:110px}.site-header{background:var(--frame);color:var(--cream);border-bottom:4px solid var(--accent);backdrop-filter:none}.brand{font-family:Georgia,serif;letter-spacing:-1px}.brand span{color:var(--accent)}.site-header nav a[aria-current],.site-header nav a:hover{color:var(--sky)}
-.welcome{position:relative;display:flex;min-height:clamp(340px,45vw,520px);align-items:flex-end;border:4px solid var(--frame);border-radius:0;background:var(--frame);box-shadow:6px 6px 0 var(--line);isolation:isolate;overflow:hidden}.hero-art{position:absolute;inset:0;min-height:100%;max-height:none;background:var(--scene) center/cover no-repeat;filter:none;z-index:-2}.welcome:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#181411c9 0%,#18141174 38%,transparent 76%),linear-gradient(0deg,#18141185,transparent 38%);z-index:-1;pointer-events:none}.welcome-copy{padding:clamp(24px,5vw,60px);width:min(100%,650px);color:#fff5df}.welcome .eyebrow{color:#ffe0a0}.welcome .profile h1,.welcome .profile p{color:#fff5df;text-shadow:2px 2px #35261d}.welcome .banner{margin:18px 0 12px}.avatar{border-radius:50%;border:3px solid #ffeac9;width:64px;height:64px;object-fit:cover;box-shadow:0 3px 8px #34251e99}.cafe-sign{position:absolute;top:18px;right:18px;color:#fff3ce;background:#273d2d;border:2px solid #d7b274;padding:6px 12px;box-shadow:3px 3px #191713;font:700 12px/1.5 monospace;letter-spacing:1px}.cafe-sign:before{content:'● ';color:#d0e8a1}
-.cafe-controls{max-width:1160px;margin:22px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.cafe-panel{background:var(--cream);border:2px solid var(--frame);box-shadow:3px 3px 0 var(--line);padding:18px}.cafe-panel h2{font-size:20px;margin:2px 0 12px;color:var(--coffee)}.theme-options,.drink-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cafe-panel button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);cursor:pointer;padding:6px;min-width:0;line-height:1.4;transition:transform .15s}.cafe-panel button:hover{transform:translateY(-2px)}.cafe-panel button[aria-pressed=true]{outline:2px solid var(--coffee);outline-offset:1px;background:var(--sky)}.theme-options img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;margin-bottom:6px}.drink-options img{height:70px;width:100%;object-fit:contain;display:block;margin-bottom:3px;image-rendering:auto}.drink-options .no-drink{display:flex;align-items:center;justify-content:center;flex-direction:column}.no-drink span:first-child{font-size:26px;line-height:70px}.cafe-panel .eyebrow{font-family:monospace}.cafe-panel p{font-size:12px;margin-top:10px}.room-menu a{background:var(--cream)!important;border:2px solid var(--frame);box-shadow:3px 3px 0 var(--line);min-height:140px;border-radius:0}.room-menu a:hover,.room-menu a:focus-visible{background:var(--sky)!important}.room-menu a.active-room{background:var(--sky)!important;box-shadow:inset 0 -4px var(--accent),3px 3px var(--line)}.room-menu strong{font-size:40px}.menu-heading h2{font-size:28px}.section{border:2px solid var(--frame);border-radius:0;box-shadow:4px 4px var(--line)}.section:hover{box-shadow:4px 4px var(--line)}#wen{background:var(--cream);border-left:8px double var(--frame)}#gallery .gallery-item{background:var(--cream);border-color:var(--line)}#shiContent .gallery-item{background:var(--paper);border-bottom-color:var(--coffee)}#yu .download-section{background:var(--paper)}#yinContent button{background:var(--paper)!important}#yinContent button:nth-child(2){background:var(--sky)!important}#yinContent button:nth-child(3){background:var(--paper)!important}.contact-section{border-top:2px dashed var(--line)}
-.cafe-companion{position:fixed;right:18px;bottom:16px;z-index:45;display:flex;align-items:center;gap:4px;padding:4px 10px 4px 2px;background:var(--cream);border:2px solid var(--frame);box-shadow:3px 3px var(--line);max-width:calc(100vw - 36px)}.cafe-companion[hidden]{display:none}.cafe-cup{position:relative;width:78px;height:68px}.cafe-cup img{width:100%;height:100%;object-fit:contain}.cafe-companion small{display:block;color:var(--muted);font-size:10px}.cafe-companion strong{font-size:13px}.cafe-companion button{background:none;border:0;color:var(--coffee);cursor:pointer;padding:8px;font-size:18px}.steam{position:absolute;top:0;left:43%;width:5px;height:21px;border-left:2px solid var(--muted);border-radius:50%;opacity:0;animation:steam 3s infinite}.steam:nth-child(2){left:55%;animation-delay:1s}.cafe-cup[data-drink="matcha"] .steam{display:none}@keyframes steam{0%{transform:translateY(8px);opacity:0}45%{opacity:.5}100%{transform:translateY(-19px) translateX(5px);opacity:0}}html[data-evening="true"] .hero-art{filter:brightness(.78) saturate(.85)}.cafe-clock{font:12px monospace;color:#ffe2ab;margin-top:12px}.cafe-panel button:focus-visible,.cafe-companion button:focus-visible{outline:3px solid var(--coffee)}
-@media(max-width:1200px){.cafe-controls{margin-left:20px;margin-right:20px}}@media(max-width:760px){.welcome{min-height:360px;display:flex}.hero-art{min-height:100%;max-height:none;background-position:center}.welcome:before{background:linear-gradient(0deg,#181411db 0%,#18141155 70%,transparent)}.welcome-copy{padding:24px}.cafe-controls{grid-template-columns:1fr;gap:12px}.cafe-panel{padding:12px}.cafe-sign{top:10px;right:10px}.room-menu a{min-height:100px}.cafe-companion{right:10px;bottom:10px}.cafe-cup{width:56px;height:50px}.cafe-companion strong{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.steam{animation:none}}
-</style>
-<style>
-#guestbook{max-width:1160px;margin:38px auto;padding:clamp(18px,4vw,38px);background:var(--cream);border:2px solid var(--frame);box-shadow:4px 4px var(--line);scroll-margin-top:90px}#guestbook h2{font-size:30px;color:var(--coffee);margin:4px 0 8px}#guestbook .guest-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:20px}#guestbook label{display:block;color:var(--coffee);font-size:14px;margin:8px 0 4px}#guestbook input,#guestbook textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:10px;border-radius:0}#guestbook textarea{min-height:120px;resize:vertical}#guestbook button{font:inherit;background:var(--frame);color:var(--cream);border:0;padding:10px 20px;cursor:pointer;margin-top:12px}#guestbook button:disabled{opacity:.55;cursor:not-allowed}#guestbook .guest-note{padding:12px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}#guestbook .guest-note p{white-space:pre-wrap;color:var(--ink)}#guestbook .guest-note time{display:block;font-size:12px;color:var(--muted)}#guestbook .guest-status{font-size:13px;margin-top:8px}#guestbook .guest-trap{position:absolute;left:-10000px} @media(max-width:1200px){#guestbook{margin-left:20px;margin-right:20px}}@media(max-width:760px){#guestbook .guest-grid{grid-template-columns:1fr}.site-header nav{gap:8px;font-size:15px}.site-header{flex-wrap:wrap;gap:8px}}
-</style>
-<style>
-.welcome .banner{position:relative;display:flex;flex-direction:column;align-items:center;width:84px;margin:18px 0 14px;isolation:isolate;overflow:visible}
-.welcome .banner .avatar{display:block;flex:none;border-radius:50%;width:76px;height:76px;border:3px solid #ffeac9;box-shadow:0 0 0 2px #392820,0 4px 10px #18141199}
-.host-bow{position:absolute;width:42px;height:24px;top:62px;left:50%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 1px #181411aa);pointer-events:none}
-.host-label{display:block;margin-top:12px;padding:3px 6px;white-space:nowrap;background:#fff0d6;color:#38291f;border:1px solid #392820;box-shadow:2px 2px 0 #18141199;font:700 10px/1.4 monospace;letter-spacing:.04em}
-</style>
-<style id="reading-style">
-#wen .reading-list{max-width:900px;margin:24px auto 0}#wen .reading-entry{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(22px,4vw,48px);scroll-margin-top:100px}#wen .reading-entry+.reading-entry{margin-top:24px}#wen .reading-header{text-align:center;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}#wen .reading-category{font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted);letter-spacing:.05em}#wen .reading-header h3{font:700 clamp(25px,4vw,34px)/1.4 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);margin:14px 0}#wen .reading-header time{font-size:14px;color:var(--muted)}#wen .reading-body{font:17px/1.95 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}#wen .reading-body p{font:inherit;color:var(--ink);text-indent:2em;margin:0 0 1em}#wen .reading-body p:last-child{margin-bottom:0}#wen .reading-end{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}@media(max-width:600px){#wen .reading-entry{padding:20px 15px}#wen .reading-body{font-size:16px;line-height:1.85}}
-</style>
-<style id="room-color-harmony">
-#yu .usage-guide {margin-top:20px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--coffee);border-radius:3px;text-align:left}
-#yuContent h3,#yuContent h4 {color:var(--coffee)!important}
-#yuContent p,#yuContent li,#yuContent ul,#yuContent ol {color:var(--ink)!important}
-#yu .download-section {background:var(--paper);color:var(--ink)}
-#yu .download-section button {background:var(--green)!important;color:var(--cream)!important}
-#wen .reading-entry {border:1px solid var(--line);border-radius:3px}
-</style>
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/guestbook.css">
+<link rel="stylesheet" href="css/host.css">
+<link rel="stylesheet" href="css/reading.css">
+<link rel="stylesheet" href="css/room-colors.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap">
-<style id="reading-menu-style">
-#wen [hidden]{display:none!important}#wen .reading-menu{max-width:900px;margin:24px auto 0;padding:clamp(18px,4vw,42px);background:var(--paper);border:1px solid var(--line)}
-#wen .menu-cover{text-align:center;padding:6px 0 24px;border-bottom:1px solid var(--line)}
-#wen .menu-script{font:400 clamp(44px,6vw,68px)/1.3 "Great Vibes","Segoe Script","Apple Chancery","Brush Script MT",cursive;color:var(--coffee);display:block;letter-spacing:0;font-style:normal;padding-inline:8px}
-#wen .menu-chinese{font:400 25px/1.6 "STKaiti","KaiTi","Kaiti SC",var(--serif);letter-spacing:.22em;color:var(--coffee)}
-#wen .menu-cover p{font-size:13px;color:var(--muted)}
-#wen .menu-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:24px;align-items:start}
-#wen .literary-group{--section-tone:var(--green);background:var(--cream);border:1px solid var(--line);padding:22px 20px;position:relative;border-top:3px solid var(--section-tone)}
-#wen .literary-group[data-category="读书笔记"]{--section-tone:var(--coffee)}#wen .literary-group[data-category="创作随笔"]{--section-tone:var(--accent)}
-#wen .group-heading{text-align:center;margin-bottom:18px}#wen .group-heading .menu-script{font-size:clamp(34px,4vw,42px);color:var(--section-tone)}#wen .group-heading .menu-chinese{font-size:21px;color:var(--ink)}
-#wen .menu-item{display:block;padding:14px 0;border-top:1px dashed var(--line);color:var(--ink)}#wen .menu-item:hover{color:var(--coffee)}#wen .menu-item-title{display:block;font-size:17px;font-weight:600;overflow-wrap:anywhere}#wen .menu-item-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:5px}#wen .menu-return{display:inline-block;border:1px solid var(--line);padding:7px 15px;color:var(--coffee);background:var(--cream);margin-bottom:14px;font-size:14px}#wen .menu-return:hover{background:var(--sky)}#wen .reading-header span{color:var(--muted)!important}#wen .reading-header{color:var(--muted)}
-</style>
+<link rel="stylesheet" href="css/reading-menu.css">
 </head>
 <body>
     <!-- 头部横幅 -->
@@ -384,8 +52,8 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
     <div class="sections">
 <!-- 语模块 -->
 <div class="section" id="yu">
-    <h2><button class="room-toggle" type="button" aria-expanded="true" aria-controls="yuContent">语</button></h2>
-    <p>语文学习相关讨论 (点击展开/收起)</p>
+    <h2>语</h2>
+    <p>语文学习相关讨论</p>
     
     <!-- 论文查重系统区域 -->
     <div class="check-system" id="yuContent" style="display: block; margin-top: 20px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
@@ -393,7 +61,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         <h3 style="color: #333; margin-bottom: 15px; text-align: left;">阅读奖励系统 (reading_reward_system)</h3>
         
         <!-- 系统介绍 -->
-        <div style="margin-bottom: 20px; text-align: left;">
+        <div class="project-note">
             <p style="color: #666; line-height: 1.6;">
                 本项目由本人主导并独立开发，好友参与试错与建议提出，旨在通过奖励机制激励学生主动阅读。<br>
                 详细功能说明、使用方法及配置规则请查看压缩包内的 <code>readme.txt</code> 文件。
@@ -429,7 +97,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         <h3 style="color: #333; margin-bottom: 15px; text-align: left;">文学类论文查重系统</h3>
         
         <!-- 系统介绍 -->
-        <div style="margin-bottom: 20px; text-align: left;">
+        <div class="project-note">
             <p style="color: #666; line-height: 1.6;">
                 专为语文学习和文学研究设计的查重工具，<br>
                 帮助您检测论文原创性，提升学术写作质量，<br>
@@ -438,7 +106,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         </div>
 
         <!-- 功能特点 -->
-        <div style="margin-bottom: 20px; text-align: left;">
+        <div class="project-note">
             <h4 style="color: #444; margin-bottom: 10px;">系统特点：</h4>
             <ul style="color: #666; padding-left: 20px; line-height: 1.6;">
                 <li>精准识别文学类论文相似度</li>
@@ -472,7 +140,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         </div>
 
         <!-- 使用说明 -->
-        <div class="usage-guide">
+        <div class="project-note usage-guide">
             <h4 style="color: #444; margin-bottom: 10px;">使用说明：</h4>
             <ol style="color: #666; padding-left: 20px; line-height: 1.6;">
                 <li>下载并解压ZIP文件</li>
@@ -489,439 +157,24 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
             <p>阅读与写作心得分享</p>
 <div class="reading-menu" id="reading-menu"><header class="menu-cover"><span class="menu-script" lang="en">Reading Menu</span><h3 class="menu-chinese">今日书单</h3><p>为一杯咖啡，选一篇文字。</p></header><div class="menu-groups" id="reading-menu-groups"></div></div>
 <div class="reading-list" id="reading-list" hidden><a class="menu-return" href="#wen">← 返回阅读菜单</a>
-<article class="reading-entry" id="why-hardy" lang="zh-CN" data-category="文学研究" data-category-en="Literary Studies" data-topic="英国文学" hidden>
-<header class="reading-header"><div class="reading-category">READING NOTES · 文学研究</div><h3>为什么选择哈代？</h3><time datetime="2026-12-04">2026年12月4日</time> · <span style="font-size:14px;color:#666">英国文学</span></header>
-<div class="reading-body">
-<p>其实，早在初步决定研究哈代之前，我就已经开始有意识地补充自己的外国文学知识了。当时还没有上过老师的课，对老师也不太了解，只是觉得自己的外国文学基础实在不太好。之前上外国文学2-1的时候，由于课时有限，课堂主要采取小组pre的形式，课程进度与文学史的演进并不完全一致，知识之间也缺乏一定的连贯性。一旦没有认真听同学的pre，就很容易落下一些内容。恰好那时候的我也不怎么认真听，课后倒是会去看一些自己喜欢的书。</p>
-<p>考虑到今后无论是考研还是保研，比较文学与世界文学都是自己有可能选择的方向，即使最终选择语言学，也有补充外国文学知识的必要，所以后来又去旁听了外国文学2-1的课程。在此期间，我读过刘俐俐老师的《外国经典短篇小说分析》，也读过奥尔巴赫的《摹仿论》，试着接触一些自己此前不太熟悉的文学作品。不过，在这个过程中，我也逐渐意识到自己的文学趣味是有所偏向的。读到萨特的《恶心》、博尔赫斯的《交叉小径的花园》时，我确实感到很大的困难，甚至一度觉得自己给这个专业丢脸了。尤其是发现身边的人对现代主义、后现代主义文学及其相关理论表现出浓厚的兴趣时，我常常怀疑自己的文学素养是否有所欠缺，也会担心自己的研究兴趣是否符合学院派的学术审美。</p>
-<p>这几天搜索资料，偶然读到一篇哈代研究者写的随笔，看到他回忆自己在国外求学时，人文主义批评与当时盛行的后现代理论之间的冲突，感触很深。我似乎也经常感受到这种落差。身边的人对后现代理论和西方马克思主义批判方法的迷恋，与我个人对思想史、经济史、文化史解读路径的偏好之间，存在着一定的距离。我对人文主义批评路径的认可，可能很大程度上受到了王志耕老师的影响。我总是希望自己能够建立在对文本有一定理解的基础上，再去研究一个文学作品。如果连作者究竟在表达什么、人物的行为在当时的社会中意味着什么都不太了解，我就很难有信心对作品进行进一步的阐释。尤其是在不了解一个时代的思想状况时，我们甚至无法判断作品中哪些现象是寻常的，哪些现象才真正具有特殊性。我也害怕自己因为过于依赖某种现成的理论，而忽视文学作品本身的复杂性。</p>
-<p>回想起来，我在俄国文学中最喜欢的作家是契诃夫，在法国文学中最喜欢的是雨果、莫泊桑，而英国文学中，自己此前读得比较多的是笛福、简·奥斯丁、狄更斯、乔治·艾略特，又因为顺藤摸瓜看了黄梅老师的《推敲自我：小说在18世纪的英国》。其实，18世纪作为英国现代小说兴起的时代，本身就让我有一种兴奋感。作为一个网络文学读者和同人小说创作者，我对早期商业小说的创作与接受充满了好奇。当时的人是怎样写小说的？他们喜欢读什么样的故事？作家又是如何考虑读者的期待，并在创作过程中逐渐形成那些今天看来已经习以为常的叙事方式的？读一个文学体裁尚未完全定型的时代，有一种亲眼看着文学被发明出来的兴奋感。与此同时，我也希望借助黄梅老师的论述，了解在小说这一文学形式逐渐兴起的过程中，人们是如何借助虚构的故事来认识、理解和推敲自我的。小说的形式是如何形成的，人们又如何通过这种形式重新认识自己，这两个问题都让我觉得很有意思。这大概也能够解释为什么在与老师初次见面的时候，我会说自己对18世纪英国文学感兴趣，而谈到19世纪时，又单独提到了哈代。当时只是觉得《德伯家的苔丝》是自己比较能够读得下去、也愿意读下去的作品。现在想想，这其实并非一个完全偶然的选择。</p>
-<p>老师给我们的任务是选取一个外国文学文本进行分析，甚至不一定要形成一篇完整的论文，一段原文、一段分析也可以。我理解的这种分析方式，与自己此前阅读《摹仿论》时所接触到的研究方法有一些相似之处。既然如此，我为什么不选择一个自己真正感兴趣的作家呢？我喜欢哈代的语言，也对他兼具小说家与诗人的身份感到好奇。此前阅读《苔丝》时，我就觉得他的文字很美。而最近在了解哈代的研究史时，又开始对他的悲剧书写产生了一些疑问。哈代真的如此悲观吗？他笔下大量的巧合、误会、预兆，以及那些原本可能实现却最终落空的愿望，是否除了表达某种宿命观念之外，还具有独立的审美意义？这种写法是否与他早年接触的文学作品、英国的罗曼史传统、乡村民间信仰以及浪漫主义的文学遗产有关？这些都只是一些尚未经过考证的猜想。不过，有意思的是，为了理解这些文学现象，我又产生了了解维多利亚时期英国思想史、经济史和文化史的愿望。</p>
-<p>今天读到雷蒙·威廉斯对哈代的研究，发现他能够从英国乡村经济的变化、教育与阶级之间的关系，一直谈到哈代小说中某个具体词汇的使用。我很喜欢这样的研究思路。历史知识能够帮助我们更深入地理解文本，而文学作品又能够使我们认识到某些在宏观历史叙述中不容易被感知的社会经验。其实，我原本就希望通过外国文学的阅读，对不同国家、不同时期的历史文化有更多了解。我觉得研究一个集大成的作家，能够让我收获更多东西。哈代身上既有英国传统文学的遗产，又有维多利亚时期新的科学思想与社会经验；既有对乡村生活的深厚感情，又亲历了英国社会的现代化进程。通过研究哈代所积累的知识，也能够帮助我日后阅读其他英国作家。至于自己的研究兴趣是否符合当下的学术风尚，我想，或许不必太早考虑这个问题。我当然也希望了解那些自己目前还不太熟悉的理论，最近读赫伯迪格，就给了我很多启发。但学习一种理论与选择一种研究路径，并不完全是同一件事。</p>
-<p>我希望自己能够通过阅读文学作品产生问题，再为了理解这些问题而去阅读历史、理论及前人的研究，最后重新回到文学作品中去。至于最终会形成什么样的观点，又会采用怎样的研究方法，那应该是阅读和研究之后的事情。至少目前，我确实很想了解哈代，也很想通过哈代去了解维多利亚时期的英国。而这本来就是我开始学习外国文学时所期待的东西。</p>
-</div><footer class="reading-end">— 阅读与思考 —</footer></article>
-<!-- 新文章：复制 article.reading-entry，修改唯一 id、data-category（中文分类）、data-category-en（英文分类）、data-topic（主题）、标题、日期和正文。菜单自动生成。 -->
+
+<!-- 文章内容与索引位于 文/ -->
 </div>
         </div>
 
 <!-- 画模块 -->
         <div class="section" id="hua">
-            <h2><button class="room-toggle" type="button" aria-expanded="true" aria-controls="gallery">画</button></h2>
-            <p>绘画创作展示 (点击展开/收起)</p>
+            <h2>画</h2>
+            <p>绘画创作展示</p>
             <div class="gallery" id="gallery" style="display: grid;">
-                <!-- 2021年画作 -->
-                <div class="year-section" id="year-2021">
-                    <h3>2021</h3>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/1.png" alt="画作1" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-06-29</div>
-                    <div>智趣羊学堂的水手服懒和530的小懒懒^-^</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/2.png" alt="画作2" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-06-29</div>
-                    <div>两个oc 右边黑发紫瞳pien脸是我的 左边是亲友的</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/3.png" alt="画作3" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-01</div>
-                    <div>在照片上画的kaf酱 感觉那时候画的有点胖了……</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/4.png" alt="画作4" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-02</div>
-                    <div>偷拍老婆睡觉</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/4.2.png" alt="画作4" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-02</div>
-                    <div>被发现了！</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/5.png" alt="画作5" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-05</div>
-                    <div>那年生日梦到的内容 也挺黑深残的 等待考古……</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/5.2.png" alt="画作5" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-05</div>
-                    <div>顺便一说背景是网上直接找的图片 类似于Winxp的默认背景（。</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/6.png" alt="画作6" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-07</div>
-                    <div>小时候不懂事嬷的喜猫猫 其实我觉得反转过来是懒攻（没见过懒儿黑化）</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/7.png" alt="画作7" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-11</div>
-                    <div>喜懒摸鱼若干</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/8.png" alt="画作8" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-12</div>
-                    <div>应援中考考上鱼糕的 谐音纯属巧合（。</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/9.png" alt="画作9" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-26</div>
-                    <div>文艺复兴的《八月》系列</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/10.jpg" alt="画作10" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-07-30</div>
-                    <div>这个也有梦的原型，说出来会掉马不说了</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/11.jpg" alt="画作11" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-08-06</div>
-                    <div>后疫情时代妄想的春日之旅 也是本小站头图 寓意很好一直很喜欢</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/12.png" alt="画作12" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-08-07</div>
-                    <div>偷拍那些事（灵感来源说了也会掉马，不说了）</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/13.jpg" alt="画作13" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-08-17</div>
-                    <div>当时特别沉迷病娇米 这个眼睛简直了。。。</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/14.png" alt="画作14" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-08-25</div>
-                    <div>产品暑假妄想 那时候上色好油腻……</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/15.png" alt="画作15" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-02-02</div>
-                    <div>沉迷化学的产物 因为不记得传 11月才补的档</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/16.png" alt="画作16" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-08-07</div>
-                    <div>实景融合照片第一弹 立秋</div>
-                 </div>
-                 <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2021/17.png" alt="画作17" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2021-08-??</div>
-                    <div>实景融合照片第二弹 不记得什么时候了 歌词好像是《夏空与走马灯》里面的</div>
-                </div>
-
-
-                <!-- 2022年画作 -->
-                <div class="year-section" id="year-2022">
-                    <h3>2022</h3>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/1.png" alt="画作1" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-01-30</div>
-                    <div>2021年暑假的一个病娇点子漫画化 其实袋子里装的是尸体 如果考古结果出来了会发发~</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/2.png" alt="画作2" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-02-12</div>
-                    <div>给朋友的生日头像第一年<br>刻意迎合了她喜欢的hp</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/3.png" alt="画作3" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-05-01</div>
-                    <div>第一次画曲绘 是mafumafu翻唱yorushika的《我放弃了音乐》<br>那时候还很爱这两个音乐人/团体 现在无感了</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/4.png" alt="画作4" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-05-03</div>
-                    <div>看电视演出 so酱唱到《心做し》的时候 突然有了上去抱抱他的冲动 不知道为什么就变成亲了<br>(灬ºωº灬)</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/4.2.png" alt="画作4" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-05-03</div>
-                    <div>s脸红m偷笑版</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/5.png" alt="画作5" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-07-09</div>
-                    <div>描改了《Lower》的水仙so酱</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/5.2.png" alt="画作5" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-07-09</div>
-                    <div>描改了《Lower》的水仙so酱</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/6.png" alt="画作6" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-07-17</div>
-                    <div>感情出了bug干脆原地结婚吧（有人评论说把头发看成拉丝的 现在一看该死为什么我不画成拉丝呢？这里头发没那么长</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/6.2.png" alt="画作6" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-07-17</div>
-                    <div>感情出了bug干脆原地结婚吧（套子版）</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/7.png" alt="画作7" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-08-05</div>
-                    <div>七夕打pjsk七夕活动 做了个玩偶装play的梦</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/8.png" alt="画作8" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-08-10</div>
-                    <div>夏天画ms圣诞节暧昧图几个意思？</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/9.jpg" alt="画作9" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-08-18</div>
-                    <div>憋了一暑假的周年图 怎么最后变成2022感谢图了。。。</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2022/10.png" alt="画作10" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2022-08-26</div>
-                    <div>涂鸦合集 还记得当时一边熬夜看so酱的塞尔达一边涂的 完全不顾第二天要去学校了</div>
-                </div>
-
-                <!-- 2023年画作 -->
-                <div class="year-section" id="year-2023">
-                    <h3>2023</h3>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2023/1.jpg" alt="画作1" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2023-02-04</div>
-                    <div>原本计划出一个西蛋勇者的本 但不了了之 嬷一嬷还是可以的（鼻血）</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2023/2.jpg" alt="画作2" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2023-05-01</div>
-                    <div>给喜欢游戏的朋友的头像废稿<br>以前的画风好蠢萌眼睛好小（。</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2023/3.jpg" alt="画作3" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2023-07-30</div>
-                    <div>最近给自己捏的设定。。。没错两年前 具体设定之后会考考古发出来</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2023/4.png" alt="画作3" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2023-08-01</div>
-                    <div>给大人的生日头像~超好嬷（划掉）的主唱一枚<br>（明明是键盘手却把人家画成主唱！→我不会画；；（对手指</div>
-                </div>
-           
-                <!-- 2024年画作 -->
-                <div class="year-section" id="year-2024">
-                    <h3>2024</h3>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2024/1.png" alt="画作1" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2024-02-12</div>
-                    <div>给朋友的生日头像<br>粉嫩嫩的小羊^-^</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2024/1(2).png" alt="画作1(2)" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2024-02-12</div>
-                    <div>发过去的版本<br>背景加了花作装饰</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2024/2.png" alt="画作2" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2024-06-16</div>
-                    <div>为了有个人特色 给自己画了X头像 也是主页头像</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2024/3.jpg" alt="画作3" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2024-07-30</div>
-                    <div>7周年纪念贺图 忙着填志愿只画了家产QQ人对不起QAQ</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2024/3.2.png" alt="画作3.2" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2024-07-30</div>
-                    <div>改图不就是推倒(ﾉ*>ω<)ﾉ</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2024/4.png" alt="画作4" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2024-08-01</div>
-                    <div>给大人的18岁生贺 被本人做头图啦///</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2024/5.png" alt="画作5" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2024-08-??</div>
-                    <div>幻想中的I Sleep Well漫画版 不记得确切日期了QAQ</div>
-                </div>
-
-                <!-- 2025年画作 -->
-                <div class="year-section" id="year-2025">
-                    <h3>2025</h3>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/00.png" alt="画作00" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2024-10-13</div>
-                    <div>第一次使用数位板<br>涂色非常稚嫩</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/0.png" alt="画作0" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-02-10</div>
-                    <div>给朋友的生日头像<br>同样非常非常稚嫩</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/01.png" alt="画作01" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-01-17</div>
-                    <div>第一次板绘家产₍₍ ᕕ(´ ω`)ᕗ⁾⁾<br>其实我家主人公是kiss狂魔吧嗯</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/02.jpg" alt="画作02" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-01-20</div>
-                    <div>磕上家产的两种感受(´ ; ω ; `)<br>一是双向奔赴，二是双向救赎！</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/03.png" alt="画作03" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-01-22</div>
-                    <div>给家产画的情人节限定二月月历 略显简陋。之后可能会印实体台历</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/04.png" alt="画作04" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-01-27</div>
-                    <div>说真的老婆你这套<br>也太色情了吧(つд⊂)</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/05.png" alt="画作05" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-01-28</div>
-                    <div>蓝白配色的两套<br>正剧中都无（嗯。</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/06.png" alt="画作06" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-02-02</div>
-                    <div>个人认为初离雪国的みゅ和失忆みゅ都会不约而同地把ブン当作自己的救世主 而ブン恰恰是因为みゅ的支撑 才相信自己是勇者<br>就是这样的双向救赎 家产好真<br>(〒︿〒)</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/07.jpg" alt="画作07" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-02-08</div>
-                    <div>初衷是想画暧昧的氛围 就这么简单(っ´ω`c) 渔村庆功宴上受人鱼悲剧刺激 大胆拥吻的年轻人们</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/08.jpg" alt="画作08" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-02-14</div>
-                    <div>*广播剧延伸 偷偷把后台灯光交给约奇 去和女装老婆亲亲热热的ブン<br>(灬ºωº灬)</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/09.jpg" alt="画作09" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-04-13</div>
-                    <div>像同人本封面就对了 这是我的小说封面十万字纪念(,,・ω・,,)</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/10.jpg" alt="画作10" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-04-20</div>
-                    <div>实在不懂画就弃了<br>谁能教我透视QAQ</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/11.jpg" alt="画作11" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-05-02</div>
-                    <div>对视 不愿把焦虑传染给爱人<br>相顾无言 惟有泪千行的小狗</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/12.png" alt="画作12" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-05-18</div>
-                    <div>爽图</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/13.png" alt="画作13" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-05-19</div>
-                    <div>小狗想打野战怎么办<br>只有满足他了</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/14.jpg" alt="画作14" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-05-25</div>
-                    <div>跑完马拉松后适合一些轻松摸鱼<br>终于可以继续搞家产的救赎感<br>(〒︿〒)</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/15.png" alt="画作15" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-06-01</div>
-                    <div>结婚之后依然很受欢迎的<br>得意的小勇者（其实希望老婆吃醋</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/16.png" alt="画作16" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-06-01</div>
-                    <div>可能有点雷人（并非强制爱<br>是治疗老婆牺牲主义的情趣惩罚<br>(灬ºωº灬)</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/17.jpg" alt="画作17" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-07-05</div>
-                    <div>给自己定制的桌垫柄图<br>是女装家产<br>(,,・ω・,,)</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/18.jpg" alt="画作18" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-07-12</div>
-                    <div>假面武道会的妄想<br>要是家产在一组就好了——</div>
-                </div> 
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/19.png" alt="画作19" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-07-19</div>
-                    <div>摸鱼的kana<br>发型很可爱但脸被我画圆润了QAQ</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/20.png" alt="画作20" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-08-15</div>
-                    <div>刚开始打8限的一些心情<br>不是勇者太弱是boss太强qwq</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/21.png" alt="画作21" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-08-21</div>
-                    <div>还是8限过魔王 打了近20次……<br>勇者美美吃老婆软饭（好喜欢萌萌的野兽感，一副要咬人的样子）</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2025/22.png" alt="画作22" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2025-08-28</div>
-                    <div>希望卡娜可以永远自信像太阳一样幸福地活下去~</div>
-               </div>
-                    <div class="gallery-item">
-                          <img loading="lazy" decoding="async" src="画/2025/23.png" alt="画作23" onclick="showPreview(this.src, this.parentElement)" />
-                          <div class="caption">创作于: 2025-09-08</div>
-                          <div>实在忍不住了就提前画了结婚纪念日贺图……啊啊啊给我去幸福吧家产!!!</div>
-                    </div>
-                    <div class="gallery-item">
-                           <img loading="lazy" decoding="async" src="画/2025/24.png" alt="画作24" onclick="showPreview(this.src, this.parentElement)" />
-                           <div class="caption">创作于: 2025-09-23</div>
-                           <div>性压抑产物。短裤黑丝生来就是给人扒掉的。</div>
-                           </div>
-                           <div class="gallery-item">
-                           <img loading="lazy" decoding="async" src="画/2025/25.jpg" alt="画作25" onclick="showPreview(this.src, this.parentElement)" />
-                           <div class="caption">创作于: 2025-10-31</div>
-                           <div>万圣节当然要吃点好的~</div>
-                          </div>
-                <div class="year-section" id="year-2026"><h3>2026</h3></div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2026/01.png" alt="2026年画作01" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2026-02-23</div>
-                    <div>开学哄自己画的。真的很想埋老婆的胸充电（真实想法的复现）</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2026/02.jpg" alt="2026年画作02" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2026-07-26</div>
-                    <div>复健了也只能画这种发不出来的东西……主包真的是黄色脑袋</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2026/03.jpg" alt="2026年画作03" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2026-08-01</div>
-                    <div>又是发不出来的东西，参考图都是直接上黄色网站找的</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2026/04.jpg" alt="2026年画作04" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2026-09-28</div>
-                    <div>结婚二周年纪念日，有参考照片，画了温泉小情侣~怎么感觉今年尺度这么大（明明去年挺纯爱的）</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2026/05.jpg" alt="2026年画作05" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2026-10-01</div>
-                    <div>一夜刷完狼与香辛料有感。</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" decoding="async" src="画/2026/06.jpg" alt="2026年画作06" onclick="showPreview(this.src, this.parentElement)" />
-                    <div class="caption">创作于: 2026-11-01</div>
-                    <div>万圣节快乐~今年是一个拉郎组合，吸血鬼伯爵×僵尸新娘，其实意外的豪克哦╰(*°▽°*)╯</div>
-                </div>
-                  </div>
+<p id="gallery-status">正在加载画作……</p>
+</div>
           </div>
 
 <!-- 音模块（带PDF歌词翻译，无封面，按钮式入口） -->
 <div class="section" id="yin">
-    <h2><button class="room-toggle" type="button" aria-expanded="true" aria-controls="yinContent">音</button></h2>
-    <p>音频作品与歌词分享 (点击展开/收起)</p>
+    <h2>音</h2>
+    <p>音频作品与歌词分享</p>
     <!-- 歌词翻译PDF区域：修复默认折叠 + 调整按钮样式 -->
     <div class="lyric-pdf-area" id="yinContent" style="display: flex; margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: center;">
         <!-- 时滞错觉：淡紫色渐变（低饱和、柔和） -->
@@ -947,14 +200,14 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
 
 <!-- 汉模块（已修复布局+标签错误，直接用） -->
 <div class="section" id="shi">
-    <h2><button class="room-toggle" type="button" aria-expanded="true" aria-controls="shiContent">汉</button></h2>
-    <p>汉化内容与心得展示 (点击展开/收起)</p>
+    <h2>汉</h2>
+    <p>汉化内容与心得展示</p>
     
     <div class="gallery" id="shiContent" style="display: grid; margin-top: 15px;">
         <!-- 1. 料理店轶事 -->
         <div class="gallery-item">
             <div style="width: 100%; max-width: 150px; aspect-ratio: 1/1.414; overflow: hidden; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,0.1); background: #f5f5f5;">
-                <img loading="lazy" decoding="async" src="汉/料理店轶事.jpg"
+                <img loading="lazy" decoding="async" data-original="汉/料理店轶事.jpg"
                      alt="料理店轶事 封面" 
                      style="width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; cursor: pointer;"
                      onclick="openPdfReader('汉/料理店轶事.pdf', '料理店轶事')">
@@ -966,7 +219,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         <!-- 2. 小短篇合集漫画 -->
         <div class="gallery-item">
             <div style="width: 100%; max-width: 150px; aspect-ratio: 1/1.414; overflow: hidden; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,0.1); background: #f5f5f5;">
-                <img loading="lazy" decoding="async" src="汉/小短篇合集（2018）/封面.jpg"
+                <img loading="lazy" decoding="async" data-original="汉/小短篇合集（2018）/封面.jpg"
                      alt="小短篇合集 封面" 
                      style="width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; cursor: pointer;"
                      onclick="openComicViewer('小短篇合集（2018）', [
@@ -1024,7 +277,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         <!-- 3. （2020）昨晚过得很愉快吧 -->
         <div class="gallery-item">
             <div style="width: 100%; max-width: 150px; aspect-ratio: 1/1.414; overflow: hidden; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,0.1); background: #f5f5f5;">
-                <img loading="lazy" decoding="async" src="汉/（2020）昨晚过得很愉快吧/01.jpg"
+                <img loading="lazy" decoding="async" data-original="汉/（2020）昨晚过得很愉快吧/01.jpg"
                      alt="（2020）昨晚过得很愉快吧 封面" 
                      style="width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; cursor: pointer;"
                      onclick="openComicViewer('（2020）昨晚过得很愉快吧', [
@@ -1063,7 +316,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         <!-- 4. 幽谷龙胆 -->
         <div class="gallery-item">
             <div style="width: 100%; max-width: 150px; aspect-ratio: 1/1.414; overflow: hidden; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,0.1); background: #f5f5f5;">
-                <img loading="lazy" decoding="async" src="汉/幽谷龙胆.png" 
+                <img loading="lazy" decoding="async" data-original="汉/幽谷龙胆.png" 
                      alt="幽谷龙胆 封面" 
                      style="width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; cursor: pointer;"
                      onclick="openPdfReader('汉/幽谷龙胆.pdf', '幽谷龙胆')">
@@ -1075,7 +328,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         <!-- 5. 雪封之咒 -->
         <div class="gallery-item">
             <div style="width: 100%; max-width: 150px; aspect-ratio: 1/1.414; overflow: hidden; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,0.1); background: #f5f5f5;">
-                <img loading="lazy" decoding="async" src="汉/（2019）雪封之咒/1.jpg"
+                <img loading="lazy" decoding="async" data-original="汉/（2019）雪封之咒/1.jpg"
                      alt="（2019）雪封之咒 封面" 
                      style="width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; cursor: pointer;"
                      onclick="openComicViewer('（2019）雪封之咒', [
@@ -1114,124 +367,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
 </div>
 </div>
 <!-- 补充：漫画查看器核心函数（含预加载，完整无重复） -->
-<script>
-// 1. 漫画查看器全局变量（统一定义，无重复）
-let currentComicPages = [];       // 存储当前漫画的所有页面路径（数组）
-let currentComicIndex = 0;        // 当前查看的页码索引（从0开始）
-let preloadedComicImages = {};    // 预加载缓存：key=页面路径，value=Image对象
-const PRELOAD_PAGE_COUNT = 2;     // 每次预加载“当前页后2页”（可调整）
-
-// 2. 预加载单个漫画页面（内部函数，不直接调用）
-function preloadComicPage(pagePath) {
-    // 跳过已预加载的页面，避免重复请求
-    if (preloadedComicImages[pagePath]) return;
-
-    // 创建Image对象，后台加载图片（不影响当前页面）
-    const img = new Image();
-    img.src = pagePath;
-
-    // 加载成功：存入缓存
-    img.onload = function () {
-        preloadedComicImages[pagePath] = img;
-        console.log(`已预加载：${pagePath}`); // 调试用，可删除
-    };
-
-    // 加载失败：容错提示（不卡住翻页）
-    img.onerror = function () {
-        console.error(`加载失败：${pagePath}（可能路径错误）`);
-    };
-}
-
-// 3. 批量预加载“当前页后的N页”（核心预加载逻辑）
-function preloadNextComicPages() {
-    const totalPages = currentComicPages.length;
-    if (totalPages === 0) return; // 无页面时跳过
-
-    // 计算预加载范围：当前页+1 到 当前页+PRELOAD_PAGE_COUNT（不超出总页数）
-    const startIndex = currentComicIndex + 1;
-    const endIndex = Math.min(startIndex + PRELOAD_PAGE_COUNT - 1, totalPages - 1);
-
-    // 循环预加载范围内的页面
-    for (let i = startIndex; i <= endIndex; i++) {
-        preloadComicPage(currentComicPages[i]);
-    }
-}
-
-// 4. 打开漫画查看器（点击漫画封面时调用）
-function openComicViewer(title, pages) {
-    const comicViewer = document.getElementById('comicViewer');
-    const comicTitle = document.getElementById('comicTitle');
-    const comicImage = document.getElementById('comicImage');
-    const comicPageInfo = document.getElementById('comicPageInfo');
-
-    // 初始化数据（清空上一次漫画的缓存和索引）
-    currentComicPages = pages;    // 传入当前漫画的所有页面路径
-    currentComicIndex = 0;        // 默认从第1页（索引0）开始
-    preloadedComicImages = {};    // 清空上一次漫画的预加载缓存
-
-    // 更新UI显示
-    comicTitle.textContent = title; // 显示漫画标题
-    comicImage.src = currentComicPages[currentComicIndex]; // 显示当前页
-    comicPageInfo.textContent = `第 ${currentComicIndex + 1} 页 / 共 ${currentComicPages.length} 页`; // 页码信息
-
-    // 关键：初始化时预加载后面2页
-    preloadNextComicPages();
-
-    // 显示弹窗+禁止页面滚动
-    comicViewer.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-}
-
-// 5. 关闭漫画查看器
-function closeComicViewer() {
-    const comicViewer = document.getElementById('comicViewer');
-    comicViewer.style.display = 'none';
-    document.body.style.overflow = ''; // 恢复页面滚动
-
-    // 重置数据（避免下次打开时残留）
-    currentComicPages = [];
-    currentComicIndex = 0;
-    preloadedComicImages = {};
-}
-
-// 6. 上一页（点击←按钮或左箭头键）
-function prevComicPage() {
-    if (currentComicIndex <= 0) return; // 已到第一页，无法再上翻
-
-    // 切换到上一页，并预加载新当前页的后面2页
-    currentComicIndex--;
-    updateComicPage();
-    preloadNextComicPages();
-}
-
-// 7. 下一页（点击→按钮或右箭头键）
-function nextComicPage() {
-    const totalPages = currentComicPages.length;
-    if (currentComicIndex >= totalPages - 1) return; // 已到最后一页，无法再下翻
-
-    // 切换到下一页，并预加载新当前页的后面2页
-    currentComicIndex++;
-    updateComicPage();
-    preloadNextComicPages();
-}
-
-// 8. 更新当前漫画页面显示（上/下翻页时调用）
-function updateComicPage() {
-    const comicImage = document.getElementById('comicImage');
-    const comicPageInfo = document.getElementById('comicPageInfo');
-
-    // 优先使用预加载的图片（无延迟），没有则直接加载（兼容极端情况）
-    const targetPagePath = currentComicPages[currentComicIndex];
-    if (preloadedComicImages[targetPagePath]) {
-        comicImage.src = preloadedComicImages[targetPagePath].src;
-    } else {
-        comicImage.src = targetPagePath;
-    }
-
-    // 更新页码信息
-    comicPageInfo.textContent = `第 ${currentComicIndex + 1} 页 / 共 ${currentComicPages.length} 页`;
-}
-</script>
+<script src="js/comic.js"></script>
 
 <!-- 下载提示弹窗 -->
 <div id="downloadModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;">
@@ -1316,319 +452,15 @@ function updateComicPage() {
     </div>
 
     <!-- 功能脚本（修改后：增加图片翻页逻辑） -->
-    <script>
-        // 全局变量：存储所有画作信息、当前预览索引
-        let allPaintings = [];
-        let currentPreviewIndex = 0;
-
-        // 页面加载完成后，收集所有画作信息
-        window.addEventListener('DOMContentLoaded', function() {
-            // 获取所有画作项
-            const paintingItems = document.querySelectorAll('#gallery .gallery-item');
-            // 遍历并存储每个画作的src、标题、描述
-            paintingItems.forEach(item => {
-                const img = item.querySelector('img');
-                const caption = item.querySelector('.caption').textContent;
-                const desc = item.querySelector('div:not(.caption)').textContent;
-                allPaintings.push({
-                    src: img.src,
-                    caption: caption,
-                    desc: desc
-                });
-            });
-        });
-
-        // 语模块展开/收起功能
-       function toggleYuContent() {
-           const yuContent = document.getElementById('yuContent');
-           yuContent.style.display = yuContent.style.display === 'none' || yuContent.style.display === '' 
-               ? 'block' : 'none';
-       }
-       
-       // 音模块展开/收起功能
-       function toggleYinContent() {
-              const yinContent = document.getElementById('yinContent');
-              yinContent.style.display = yinContent.style.display === 'none' || yinContent.style.display === '' ? 'flex' : 'none';
-         }
-
-       // 汉模块展开/收起功能
-       function toggleShiContent() {
-           const shiContent = document.getElementById('shiContent');
-           shiContent.style.display = shiContent.style.display === 'none' || shiContent.style.display === '' 
-               ? 'grid' : 'none';
-       }
-
-       // 下载功能
-       function downloadCheckSystem() {
-           document.getElementById('downloadModal').style.display = 'flex';
-           document.body.style.overflow = 'hidden';
-       }
-
-       function confirmDownload() {
-           // 请将ZIP文件放在网站目录下的"语/"文件夹中
-           const downloadUrl = '语/查重系统终版.zip';
-    
-           const link = document.createElement('a');
-           link.href = downloadUrl;
-           link.download = '查重系统终版.zip';
-           document.body.appendChild(link);
-           link.click();
-           document.body.removeChild(link);
-    
-           closeDownloadModal();
-    
-           setTimeout(() => {
-               alert('已发起下载！请检查您的下载文件夹。\n文件保存为: 查重系统终版.zip');
-           }, 1000);
-       }
-
-       function closeDownloadModal() {
-           document.getElementById('downloadModal').style.display = 'none';
-           document.body.style.overflow = '';
-       }
-       
-       // 阅读奖励系统下载功能
-       function downloadReadingRewardSystem() {
-           // 弹出下载提示弹窗
-           const modal = document.createElement('div');
-           modal.id = 'readingRewardModal';
-           modal.style.cssText = `
-               display: flex;
-               position: fixed;
-               top: 0;
-               left: 0;
-               width: 100%;
-               height: 100%;
-               background: rgba(0,0,0,0.7);
-               z-index: 1000;
-               justify-content: center;
-               align-items: center;
-           `;
-           modal.innerHTML = `
-               <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; max-width: 400px;">
-                   <h3 style="color: #333; margin-bottom: 15px;">下载提示</h3>
-                   <p style="color: #666; margin-bottom: 20px; line-height: 1.5;">
-                       您即将下载【阅读奖励系统】1.1.0<br>
-                       文件大小: 约3.04 MB<br>
-                       详细功能请查看压缩包内的 readme.txt
-                   </p>
-                   <div style="display: flex; gap: 15px; justify-content: center;">
-                       <button onclick="confirmReadingRewardDownload()" 
-                               style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
-                           确认下载
-                       </button>
-                       <button onclick="closeReadingRewardModal()" 
-                               style="background: #f44336; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
-                           取消
-                       </button>
-                   </div>
-               </div>
-           `;
-           document.body.appendChild(modal);
-           document.body.style.overflow = 'hidden';
-       }
-
-       // 确认下载阅读奖励系统
-       function confirmReadingRewardDownload() {
-           // 请将ZIP文件放在网站目录下的"语/"文件夹中
-           const downloadUrl = '语/reading_reward_system_1.1.0.zip';
-    
-           const link = document.createElement('a');
-           link.href = downloadUrl;
-           link.download = 'reading_reward_system_1.1.0.zip';
-           document.body.appendChild(link);
-           link.click();
-           document.body.removeChild(link);
-    
-           closeReadingRewardModal();
-    
-           setTimeout(() => {
-               alert('已发起下载！请检查您的下载文件夹。\n文件保存为: reading_reward_system_1.1.0.zip\n详细功能请查看压缩包内的 readme.txt');
-           }, 1000);
-       }
-
-       // 关闭阅读奖励系统下载弹窗
-       function closeReadingRewardModal() {
-           const modal = document.getElementById('readingRewardModal');
-           if (modal) {
-               modal.remove();
-               document.body.style.overflow = '';
-           }
-       }
- 
-        // 画模块展开/收起功能（原逻辑保留）
-        function toggleGallery() {
-            const gallery = document.getElementById('gallery');
-            gallery.style.display = gallery.style.display === 'none' || gallery.style.display === '' 
-                ? 'grid'  // 切换为grid显示
-                : 'none';
-        }
-
-        // 显示预览（修改后：接收当前画作项，定位索引）
-        function showPreview(src, currentItem) {
-            const overlay = document.getElementById('previewOverlay');
-            const fullImg = document.getElementById('fullImage');
-            const imageInfo = document.getElementById('imageInfo');
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
-
-            // 找到当前画作在allPaintings中的索引
-            const imgSrc = src;
-            currentPreviewIndex = allPaintings.findIndex(p => p.src === imgSrc);
-
-            // 更新预览内容
-            fullImg.src = imgSrc;
-            imageInfo.innerHTML = `${allPaintings[currentPreviewIndex].caption}<br>${allPaintings[currentPreviewIndex].desc}`;
-
-            // 控制翻页按钮显示（只有1张图时隐藏按钮）
-            prevBtn.style.display = allPaintings.length > 1 ? 'block' : 'none';
-            nextBtn.style.display = allPaintings.length > 1 ? 'block' : 'none';
-
-            // 显示预览层，禁止页面滚动
-            overlay.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-
-        // 显示上一张图片
-        function showPrevImage() {
-            if (currentPreviewIndex > 0) {
-                currentPreviewIndex--;
-                updatePreviewContent();
-            }
-        }
-
-        // 显示下一张图片
-        function showNextImage() {
-            if (currentPreviewIndex < allPaintings.length - 1) {
-                currentPreviewIndex++;
-                updatePreviewContent();
-            }
-        }
-
-        // 更新预览层内容（图片、信息）
-        function updatePreviewContent() {
-            const fullImg = document.getElementById('fullImage');
-            const imageInfo = document.getElementById('imageInfo');
-            fullImg.src = allPaintings[currentPreviewIndex].src;
-            imageInfo.innerHTML = `${allPaintings[currentPreviewIndex].caption}<br>${allPaintings[currentPreviewIndex].desc}`;
-        }
-
-        // 关闭预览（原逻辑保留，恢复页面滚动）
-        function closePreview() {
-            const overlay = document.getElementById('previewOverlay');
-            overlay.style.display = 'none';
-            document.body.style.overflow = '';
-        }
-
-        // PDF查看器功能（原逻辑保留）
-        function openPdfReader(pdfPath, title) {
-            const pdfViewer = document.getElementById('pdfViewer');
-            const pdfFrame = document.getElementById('pdfFrame');
-            const pdfTitle = document.getElementById('pdfTitle');
-            
-            pdfFrame.src = pdfPath;
-            pdfTitle.textContent = title;
-            pdfViewer.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closePdfViewer() {
-            const pdfViewer = document.getElementById('pdfViewer');
-            pdfViewer.style.display = 'none';
-            document.getElementById('pdfFrame').removeAttribute('src');
-            document.body.style.overflow = '';
-        }
-        // ========== 统一的键盘控制（所有功能共用） ==========
-        document.addEventListener('keydown', function(e) {
-            // 1. 优先处理漫画查看器的键盘操作
-            const comicViewer = document.getElementById('comicViewer');
-            if (comicViewer.style.display === 'flex') {
-                switch (e.key) {
-                    case 'ArrowLeft': prevComicPage(); e.preventDefault(); break;
-                    case 'ArrowRight': nextComicPage(); e.preventDefault(); break;
-                    case 'Escape': closeComicViewer(); break;
-                }
-                return; // 漫画打开时，只处理漫画的键盘操作
-            }
-
-            // 2. 处理图片预览的键盘操作
-            const previewOverlay = document.getElementById('previewOverlay');
-            if (previewOverlay.style.display === 'flex') {
-                switch(e.key) {
-                    case 'ArrowLeft': showPrevImage(); e.preventDefault(); break;
-                    case 'ArrowRight': showNextImage(); e.preventDefault(); break;
-                    case 'Escape': closePreview(); break;
-                }
-                return; // 预览打开时，只处理预览的键盘操作
-            }
-
-            // 3. 处理PDF查看器的ESC关闭
-            const pdfViewer = document.getElementById('pdfViewer');
-            if (pdfViewer.style.display === 'flex' && e.key === 'Escape') {
-                closePdfViewer();
-                return;
-            }
-
-            // 4. 处理下载弹窗的ESC关闭
-            const downloadModal = document.getElementById('downloadModal');
-            if (downloadModal.style.display === 'flex' && e.key === 'Escape') {
-                closeDownloadModal();
-                return;
-            }
-
-            // 5. 处理阅读奖励下载弹窗的ESC关闭
-            const readingRewardModal = document.getElementById('readingRewardModal');
-            if (readingRewardModal && e.key === 'Escape') {
-                closeReadingRewardModal();
-            }
-        });
-    </script>
-<script>
-// Room navigation: hashes are shareable and browser Back/Forward works.
-(function(){
- const rooms = [...document.querySelectorAll('.sections > .section')];
- const mapping={yu:'block',hua:'grid',yin:'flex',shi:'grid'};
- const articles=[...document.querySelectorAll('#wen .reading-entry')];
- const menu=document.getElementById('reading-menu'); const list=document.getElementById('reading-list');
- const groups=document.getElementById('reading-menu-groups'); const categories=new Map();
- function make(tag,cls,value){const el=document.createElement(tag);el.className=cls;if(value)el.textContent=value;return el;}
- articles.sort((a,b)=>(b.querySelector('time')?.dateTime||'').localeCompare(a.querySelector('time')?.dateTime||''));
- articles.forEach(article=>{const category=article.dataset.category||'其他文字';let group=categories.get(category);if(!group){group=make('section','literary-group');group.dataset.category=category;const heading=make('header','group-heading');const english=make('span','menu-script',article.dataset.categoryEn||'Other Writings');english.lang='en';heading.append(english,make('h3','menu-chinese',category));group.append(heading);groups.append(group);categories.set(category,group);}const link=make('a','menu-item');link.href='#'+article.id;link.append(make('span','menu-item-title',article.querySelector('h3').textContent));const meta=make('span','menu-item-meta');meta.append(make('span','',article.dataset.topic||''),make('span','', (article.querySelector('time')?.dateTime||'').replaceAll('-','.')));link.append(meta);group.append(link);});
- function route(){
-   const hash=location.hash.slice(1); const entry=document.getElementById(hash); const reading=entry?.classList.contains('reading-entry'); const id=reading?'wen':hash; const selected=rooms.find(r=>r.id===id);
-   rooms.forEach(r=>r.classList.toggle('active',r===selected));
-   document.querySelectorAll('.room-menu a').forEach(a=>a.classList.toggle('active-room',Boolean(selected && a.hash==='#'+selected.id)));
-   menu.hidden=!!reading;list.hidden=!reading;articles.forEach(a=>a.hidden=a!==entry);
-   document.querySelectorAll('.site-header nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-   if(selected){const b=selected.querySelector('.room-toggle');if(b){document.getElementById(b.getAttribute('aria-controls')).style.display=mapping[id];b.setAttribute('aria-expanded','true');}requestAnimationFrame(()=>(reading?entry:selected).scrollIntoView({block:'start'}));}
- }
- document.querySelectorAll('.room-toggle').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.getAttribute('aria-controls'));const open=b.getAttribute('aria-expanded')==='true';el.style.display=open?'none':mapping[b.closest('.section').id];b.setAttribute('aria-expanded',String(!open));}));
- document.querySelectorAll('.gallery-item img[onclick]').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click();}});});
- window.addEventListener('hashchange',route);route();
-})();
-</script>
+    <script src="js/viewers.js"></script>
+<script src="js/local-content.js"></script>
+<script src="js/reading.js"></script>
+<script src="js/thumbnail-map.js"></script>
+<script src="js/thumbnails.js"></script>
+<script src="js/gallery.js?v=2"></script>
+<script src="js/main.js"></script>
 <aside class="cafe-companion" id="cafe-companion" hidden aria-label="我的虚拟饮品"><div class="cafe-cup" id="cafe-cup"><span class="steam" aria-hidden="true"></span><span class="steam" aria-hidden="true"></span><img id="cafe-drink-image" alt="" /></div><div><small>YOUR DRINK / 已上桌</small><strong id="cafe-drink-name" aria-live="polite"></strong></div><button type="button" id="cafe-clear" aria-label="收起并取消饮品">×</button></aside>
-<script>
-(function(){
-const themes=['retro','art','simple'];const drinks={latte:{name:'圣诞树拉花拿铁',src:'images/cafe/圣诞树拉花拿铁.webp'},matcha:{name:'抹茶',src:'images/cafe/matcha_web.webp'}};
-function read(k){try{return localStorage.getItem('picoffee.'+k)}catch(e){return null}}
-function save(k,v){try{localStorage.setItem('picoffee.'+k,v)}catch(e){}}
-function theme(v){if(!themes.includes(v))v='retro';document.documentElement.dataset.cafe=v;document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===v)));save('theme',v)}
-function drink(v){if(!Object.hasOwn(drinks,v))v='none';const tray=document.getElementById('cafe-companion');tray.hidden=v==='none';document.querySelectorAll('[data-drink-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.drinkChoice===v)));if(v!=='none'){document.getElementById('cafe-cup').dataset.drink=v;document.getElementById('cafe-drink-image').src=drinks[v].src;document.getElementById('cafe-drink-name').textContent=drinks[v].name;}save('drink',v)}
-function clock(){const d=new Date(),h=d.getHours();document.documentElement.dataset.evening=String(h>=19||h<6);document.getElementById('cafe-clock').textContent=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' / '+(h>=19||h<6?'夜间咖啡馆':'日间咖啡馆')}
-document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>theme(b.dataset.themeChoice)));document.querySelectorAll('[data-drink-choice]').forEach(b=>b.addEventListener('click',()=>drink(b.dataset.drinkChoice)));document.getElementById('cafe-clear').addEventListener('click',()=>drink('none'));theme(read('theme'));drink(read('drink'));clock();setInterval(clock,30000);
-})();
-</script>
-<script>
-(()=>{
-const form=document.getElementById('guest-form'),status=document.getElementById('guest-status'),list=document.getElementById('guest-list'),send=document.getElementById('guest-send'),retry=document.getElementById('guest-retry');
-const endpoint='/api/guestbook';
-async function call(options={}){const r=await fetch(endpoint,{cache:'no-store',...options});if(!r.headers.get('content-type')?.includes('application/json'))throw Error('留言服务尚未部署。');const d=await r.json();if(!r.ok)throw Error(d.error||'连接失败，请稍后重试。');return d;}
-async function load(){send.disabled=true;retry.hidden=true;status.textContent='正在连接留言簿……';try{const d=await call();if(!Array.isArray(d.messages))throw Error('留言数据格式异常。');list.replaceChildren();for(const m of d.messages){const a=document.createElement('article');a.className='guest-note';const n=document.createElement('strong');n.textContent=m.name;const t=document.createElement('time');t.dateTime=m.created_at;t.textContent=new Date(m.created_at).toLocaleString('zh-CN');const p=document.createElement('p');p.textContent=m.message;a.append(n,t,p);list.append(a);}if(!d.messages.length)list.textContent='还没有公开便签，欢迎成为第一位访客。';send.disabled=false;status.textContent='';}catch(e){status.textContent=e.message||'连接失败。';list.textContent='暂时无法读取留言。';retry.hidden=false;}}
-retry.addEventListener('click',load);
-form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled)return;const name=document.getElementById('guest-name').value.trim(),message=document.getElementById('guest-text').value.trim();if(!message){status.textContent='请输入留言。';return;}send.disabled=true;status.textContent='正在提交……';try{await call({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,message,website:document.getElementById('guest-website').value})});form.reset();status.textContent='便签已提交，等待店主审核。';}catch(e){status.textContent=e.message||'提交失败，请稍后重试。';}finally{send.disabled=false;}});
-if(location.protocol==='file:'){status.textContent='本地预览：上线并连接数据库后即可留言。';list.textContent='上线后显示公开便签。';}else load();
-})();
-</script>
+<script src="js/cafe.js"></script>
+<script src="js/guestbook.js"></script>
 </body>
 </html>
