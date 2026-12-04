@@ -1,0 +1,7 @@
+/* Keep the opening sign and welcome text in separate vertical areas on mobile. */
+@media (max-width: 760px) {
+  #home.welcome { flex-direction: column; align-items: stretch; justify-content: space-between; }
+  #home .cafe-sign { position: relative; inset: auto; align-self: flex-end; margin: 12px 12px 0; flex: none; white-space: nowrap; z-index: 1; }
+  #home .welcome-copy { box-sizing: border-box; width: 100%; min-width: 0; padding: 24px; }
+  #home .welcome-copy .eyebrow { line-height: 1.6; overflow-wrap: anywhere; }
+}
