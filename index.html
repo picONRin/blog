@@ -321,6 +321,32 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
 .host-bow{position:absolute;width:42px;height:24px;top:62px;left:50%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 1px #181411aa);pointer-events:none}
 .host-label{display:block;margin-top:12px;padding:3px 6px;white-space:nowrap;background:#fff0d6;color:#38291f;border:1px solid #392820;box-shadow:2px 2px 0 #18141199;font:700 10px/1.4 monospace;letter-spacing:.04em}
 </style>
+<style id="reading-style">
+#wen .reading-list{max-width:900px;margin:24px auto 0}#wen .reading-entry{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(22px,4vw,48px);scroll-margin-top:100px}#wen .reading-entry+.reading-entry{margin-top:24px}#wen .reading-header{text-align:center;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}#wen .reading-category{font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted);letter-spacing:.05em}#wen .reading-header h3{font:700 clamp(25px,4vw,34px)/1.4 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);margin:14px 0}#wen .reading-header time{font-size:14px;color:var(--muted)}#wen .reading-body{font:17px/1.95 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}#wen .reading-body p{font:inherit;color:var(--ink);text-indent:2em;margin:0 0 1em}#wen .reading-body p:last-child{margin-bottom:0}#wen .reading-end{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}@media(max-width:600px){#wen .reading-entry{padding:20px 15px}#wen .reading-body{font-size:16px;line-height:1.85}}
+</style>
+<style id="room-color-harmony">
+#yu .usage-guide {margin-top:20px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--coffee);border-radius:3px;text-align:left}
+#yuContent h3,#yuContent h4 {color:var(--coffee)!important}
+#yuContent p,#yuContent li,#yuContent ul,#yuContent ol {color:var(--ink)!important}
+#yu .download-section {background:var(--paper);color:var(--ink)}
+#yu .download-section button {background:var(--green)!important;color:var(--cream)!important}
+#wen .reading-entry {border:1px solid var(--line);border-radius:3px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap">
+<style id="reading-menu-style">
+#wen [hidden]{display:none!important}#wen .reading-menu{max-width:900px;margin:24px auto 0;padding:clamp(18px,4vw,42px);background:var(--paper);border:1px solid var(--line)}
+#wen .menu-cover{text-align:center;padding:6px 0 24px;border-bottom:1px solid var(--line)}
+#wen .menu-script{font:400 clamp(44px,6vw,68px)/1.3 "Great Vibes","Segoe Script","Apple Chancery","Brush Script MT",cursive;color:var(--coffee);display:block;letter-spacing:0;font-style:normal;padding-inline:8px}
+#wen .menu-chinese{font:400 25px/1.6 "STKaiti","KaiTi","Kaiti SC",var(--serif);letter-spacing:.22em;color:var(--coffee)}
+#wen .menu-cover p{font-size:13px;color:var(--muted)}
+#wen .menu-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:24px;align-items:start}
+#wen .literary-group{--section-tone:var(--green);background:var(--cream);border:1px solid var(--line);padding:22px 20px;position:relative;border-top:3px solid var(--section-tone)}
+#wen .literary-group[data-category="读书笔记"]{--section-tone:var(--coffee)}#wen .literary-group[data-category="创作随笔"]{--section-tone:var(--accent)}
+#wen .group-heading{text-align:center;margin-bottom:18px}#wen .group-heading .menu-script{font-size:clamp(34px,4vw,42px);color:var(--section-tone)}#wen .group-heading .menu-chinese{font-size:21px;color:var(--ink)}
+#wen .menu-item{display:block;padding:14px 0;border-top:1px dashed var(--line);color:var(--ink)}#wen .menu-item:hover{color:var(--coffee)}#wen .menu-item-title{display:block;font-size:17px;font-weight:600;overflow-wrap:anywhere}#wen .menu-item-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:5px}#wen .menu-return{display:inline-block;border:1px solid var(--line);padding:7px 15px;color:var(--coffee);background:var(--cream);margin-bottom:14px;font-size:14px}#wen .menu-return:hover{background:var(--sky)}#wen .reading-header span{color:var(--muted)!important}#wen .reading-header{color:var(--muted)}
+</style>
 </head>
 <body>
     <!-- 头部横幅 -->
@@ -446,7 +472,7 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         </div>
 
         <!-- 使用说明 -->
-        <div style="margin-top: 20px; padding: 15px; background: #fff; border-radius: 6px; border-left: 4px solid #667eea; text-align: left;">
+        <div class="usage-guide">
             <h4 style="color: #444; margin-bottom: 10px;">使用说明：</h4>
             <ol style="color: #666; padding-left: 20px; line-height: 1.6;">
                 <li>下载并解压ZIP文件</li>
@@ -461,6 +487,21 @@ body{background:var(--paper);background-image:radial-gradient(var(--line) 0.65px
         <div class="section" id="wen">
             <h2>文</h2>
             <p>阅读与写作心得分享</p>
+<div class="reading-menu" id="reading-menu"><header class="menu-cover"><span class="menu-script" lang="en">Reading Menu</span><h3 class="menu-chinese">今日书单</h3><p>为一杯咖啡，选一篇文字。</p></header><div class="menu-groups" id="reading-menu-groups"></div></div>
+<div class="reading-list" id="reading-list" hidden><a class="menu-return" href="#wen">← 返回阅读菜单</a>
+<article class="reading-entry" id="why-hardy" lang="zh-CN" data-category="文学研究" data-category-en="Literary Studies" data-topic="英国文学" hidden>
+<header class="reading-header"><div class="reading-category">READING NOTES · 文学研究</div><h3>为什么选择哈代？</h3><time datetime="2026-12-04">2026年12月4日</time> · <span style="font-size:14px;color:#666">英国文学</span></header>
+<div class="reading-body">
+<p>其实，早在初步决定研究哈代之前，我就已经开始有意识地补充自己的外国文学知识了。当时还没有上过老师的课，对老师也不太了解，只是觉得自己的外国文学基础实在不太好。之前上外国文学2-1的时候，由于课时有限，课堂主要采取小组pre的形式，课程进度与文学史的演进并不完全一致，知识之间也缺乏一定的连贯性。一旦没有认真听同学的pre，就很容易落下一些内容。恰好那时候的我也不怎么认真听，课后倒是会去看一些自己喜欢的书。</p>
+<p>考虑到今后无论是考研还是保研，比较文学与世界文学都是自己有可能选择的方向，即使最终选择语言学，也有补充外国文学知识的必要，所以后来又去旁听了外国文学2-1的课程。在此期间，我读过刘俐俐老师的《外国经典短篇小说分析》，也读过奥尔巴赫的《摹仿论》，试着接触一些自己此前不太熟悉的文学作品。不过，在这个过程中，我也逐渐意识到自己的文学趣味是有所偏向的。读到萨特的《恶心》、博尔赫斯的《交叉小径的花园》时，我确实感到很大的困难，甚至一度觉得自己给这个专业丢脸了。尤其是发现身边的人对现代主义、后现代主义文学及其相关理论表现出浓厚的兴趣时，我常常怀疑自己的文学素养是否有所欠缺，也会担心自己的研究兴趣是否符合学院派的学术审美。</p>
+<p>这几天搜索资料，偶然读到一篇哈代研究者写的随笔，看到他回忆自己在国外求学时，人文主义批评与当时盛行的后现代理论之间的冲突，感触很深。我似乎也经常感受到这种落差。身边的人对后现代理论和西方马克思主义批判方法的迷恋，与我个人对思想史、经济史、文化史解读路径的偏好之间，存在着一定的距离。我对人文主义批评路径的认可，可能很大程度上受到了王志耕老师的影响。我总是希望自己能够建立在对文本有一定理解的基础上，再去研究一个文学作品。如果连作者究竟在表达什么、人物的行为在当时的社会中意味着什么都不太了解，我就很难有信心对作品进行进一步的阐释。尤其是在不了解一个时代的思想状况时，我们甚至无法判断作品中哪些现象是寻常的，哪些现象才真正具有特殊性。我也害怕自己因为过于依赖某种现成的理论，而忽视文学作品本身的复杂性。</p>
+<p>回想起来，我在俄国文学中最喜欢的作家是契诃夫，在法国文学中最喜欢的是雨果、莫泊桑，而英国文学中，自己此前读得比较多的是笛福、简·奥斯丁、狄更斯、乔治·艾略特，又因为顺藤摸瓜看了黄梅老师的《推敲自我：小说在18世纪的英国》。其实，18世纪作为英国现代小说兴起的时代，本身就让我有一种兴奋感。作为一个网络文学读者和同人小说创作者，我对早期商业小说的创作与接受充满了好奇。当时的人是怎样写小说的？他们喜欢读什么样的故事？作家又是如何考虑读者的期待，并在创作过程中逐渐形成那些今天看来已经习以为常的叙事方式的？读一个文学体裁尚未完全定型的时代，有一种亲眼看着文学被发明出来的兴奋感。与此同时，我也希望借助黄梅老师的论述，了解在小说这一文学形式逐渐兴起的过程中，人们是如何借助虚构的故事来认识、理解和推敲自我的。小说的形式是如何形成的，人们又如何通过这种形式重新认识自己，这两个问题都让我觉得很有意思。这大概也能够解释为什么在与老师初次见面的时候，我会说自己对18世纪英国文学感兴趣，而谈到19世纪时，又单独提到了哈代。当时只是觉得《德伯家的苔丝》是自己比较能够读得下去、也愿意读下去的作品。现在想想，这其实并非一个完全偶然的选择。</p>
+<p>老师给我们的任务是选取一个外国文学文本进行分析，甚至不一定要形成一篇完整的论文，一段原文、一段分析也可以。我理解的这种分析方式，与自己此前阅读《摹仿论》时所接触到的研究方法有一些相似之处。既然如此，我为什么不选择一个自己真正感兴趣的作家呢？我喜欢哈代的语言，也对他兼具小说家与诗人的身份感到好奇。此前阅读《苔丝》时，我就觉得他的文字很美。而最近在了解哈代的研究史时，又开始对他的悲剧书写产生了一些疑问。哈代真的如此悲观吗？他笔下大量的巧合、误会、预兆，以及那些原本可能实现却最终落空的愿望，是否除了表达某种宿命观念之外，还具有独立的审美意义？这种写法是否与他早年接触的文学作品、英国的罗曼史传统、乡村民间信仰以及浪漫主义的文学遗产有关？这些都只是一些尚未经过考证的猜想。不过，有意思的是，为了理解这些文学现象，我又产生了了解维多利亚时期英国思想史、经济史和文化史的愿望。</p>
+<p>今天读到雷蒙·威廉斯对哈代的研究，发现他能够从英国乡村经济的变化、教育与阶级之间的关系，一直谈到哈代小说中某个具体词汇的使用。我很喜欢这样的研究思路。历史知识能够帮助我们更深入地理解文本，而文学作品又能够使我们认识到某些在宏观历史叙述中不容易被感知的社会经验。其实，我原本就希望通过外国文学的阅读，对不同国家、不同时期的历史文化有更多了解。我觉得研究一个集大成的作家，能够让我收获更多东西。哈代身上既有英国传统文学的遗产，又有维多利亚时期新的科学思想与社会经验；既有对乡村生活的深厚感情，又亲历了英国社会的现代化进程。通过研究哈代所积累的知识，也能够帮助我日后阅读其他英国作家。至于自己的研究兴趣是否符合当下的学术风尚，我想，或许不必太早考虑这个问题。我当然也希望了解那些自己目前还不太熟悉的理论，最近读赫伯迪格，就给了我很多启发。但学习一种理论与选择一种研究路径，并不完全是同一件事。</p>
+<p>我希望自己能够通过阅读文学作品产生问题，再为了理解这些问题而去阅读历史、理论及前人的研究，最后重新回到文学作品中去。至于最终会形成什么样的观点，又会采用怎样的研究方法，那应该是阅读和研究之后的事情。至少目前，我确实很想了解哈代，也很想通过哈代去了解维多利亚时期的英国。而这本来就是我开始学习外国文学时所期待的东西。</p>
+</div><footer class="reading-end">— 阅读与思考 —</footer></article>
+<!-- 新文章：复制 article.reading-entry，修改唯一 id、data-category（中文分类）、data-category-en（英文分类）、data-topic（主题）、标题、日期和正文。菜单自动生成。 -->
+</div>
         </div>
 
 <!-- 画模块 -->
@@ -1249,7 +1290,7 @@ function updateComicPage() {
         <button onclick="nextComicPage()" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.3); border: none; width: 50px; height: 80px; color: white; font-size: 24px; cursor: pointer; border-radius: 4px;">→</button>
     </div>
 
-<section id="guestbook" aria-labelledby="guest-title"><div class="eyebrow">GUESTBOOK / 咖啡馆留言簿</div><h2 id="guest-title">给咖啡馆留张便签吧</h2><p>有什么想说的都可以留在这里，欢迎随便骚扰店主(｡・ω・｡)</p><div class="guest-grid"><form id="guest-form"><label for="guest-name">昵称（可不填）</label><input id="guest-name" maxlength="40" placeholder="匿名访客"><label for="guest-text">留言</label><textarea id="guest-text" maxlength="1000" required placeholder="想说些什么……"></textarea><div class="guest-trap" aria-hidden="true"><label for="guest-website">请留空</label><input id="guest-website" tabindex="-1" autocomplete="off"></div><p class="guest-status">留言审核后公开，请勿填写私人联系方式。</p><button id="guest-send" type="submit" disabled>留下便签</button><p id="guest-status" class="guest-status" role="status">正在连接留言簿……</p></form><div><h3>访客便签</h3><div id="guest-list" aria-live="polite"></div></div></div></section>
+<section id="guestbook" aria-labelledby="guest-title"><div class="eyebrow">GUESTBOOK / 咖啡馆留言簿</div><h2 id="guest-title">给咖啡馆留张便签吧</h2><p>有什么想说的都可以留在这里，欢迎随便骚扰店主(｡・ω・｡)</p><div class="guest-grid"><form id="guest-form"><label for="guest-name">昵称（可不填）</label><input id="guest-name" maxlength="40" placeholder="匿名访客"><label for="guest-text">留言</label><textarea id="guest-text" maxlength="1000" required placeholder="想说些什么……"></textarea><div class="guest-trap" aria-hidden="true"><label for="guest-website">请留空</label><input id="guest-website" tabindex="-1" autocomplete="off"></div><p class="guest-status">留言审核后公开，请勿填写私人联系方式。</p><button id="guest-send" type="submit" disabled>留下便签</button><button id="guest-retry" type="button" hidden>重新连接</button><p id="guest-status" class="guest-status" role="status">正在连接留言簿……</p></form><div><h3>访客便签</h3><div id="guest-list" aria-live="polite"></div></div></div></section>
     <!-- 联系方式 -->
     <div class="contact-section">
         <div class="contact-item">
@@ -1547,11 +1588,18 @@ function updateComicPage() {
 (function(){
  const rooms = [...document.querySelectorAll('.sections > .section')];
  const mapping={yu:'block',hua:'grid',yin:'flex',shi:'grid'};
+ const articles=[...document.querySelectorAll('#wen .reading-entry')];
+ const menu=document.getElementById('reading-menu'); const list=document.getElementById('reading-list');
+ const groups=document.getElementById('reading-menu-groups'); const categories=new Map();
+ function make(tag,cls,value){const el=document.createElement(tag);el.className=cls;if(value)el.textContent=value;return el;}
+ articles.sort((a,b)=>(b.querySelector('time')?.dateTime||'').localeCompare(a.querySelector('time')?.dateTime||''));
+ articles.forEach(article=>{const category=article.dataset.category||'其他文字';let group=categories.get(category);if(!group){group=make('section','literary-group');group.dataset.category=category;const heading=make('header','group-heading');const english=make('span','menu-script',article.dataset.categoryEn||'Other Writings');english.lang='en';heading.append(english,make('h3','menu-chinese',category));group.append(heading);groups.append(group);categories.set(category,group);}const link=make('a','menu-item');link.href='#'+article.id;link.append(make('span','menu-item-title',article.querySelector('h3').textContent));const meta=make('span','menu-item-meta');meta.append(make('span','',article.dataset.topic||''),make('span','', (article.querySelector('time')?.dateTime||'').replaceAll('-','.')));link.append(meta);group.append(link);});
  function route(){
-   const id=location.hash.slice(1); const selected=rooms.find(r=>r.id===id);
+   const hash=location.hash.slice(1); const entry=document.getElementById(hash); const reading=entry?.classList.contains('reading-entry'); const id=reading?'wen':hash; const selected=rooms.find(r=>r.id===id);
    rooms.forEach(r=>r.classList.toggle('active',r===selected));
-   document.querySelectorAll('.site-header nav a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-   if(selected){const b=selected.querySelector('.room-toggle');if(b){document.getElementById(b.getAttribute('aria-controls')).style.display=mapping[id];b.setAttribute('aria-expanded','true');}requestAnimationFrame(()=>selected.scrollIntoView({block:'start'}));}
+   menu.hidden=!!reading;list.hidden=!reading;articles.forEach(a=>a.hidden=a!==entry);
+   document.querySelectorAll('.site-header nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+   if(selected){const b=selected.querySelector('.room-toggle');if(b){document.getElementById(b.getAttribute('aria-controls')).style.display=mapping[id];b.setAttribute('aria-expanded','true');}requestAnimationFrame(()=>(reading?entry:selected).scrollIntoView({block:'start'}));}
  }
  document.querySelectorAll('.room-toggle').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.getAttribute('aria-controls'));const open=b.getAttribute('aria-expanded')==='true';el.style.display=open?'none':mapping[b.closest('.section').id];b.setAttribute('aria-expanded',String(!open));}));
  document.querySelectorAll('.gallery-item img[onclick]').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click();}});});
@@ -1567,12 +1615,20 @@ function save(k,v){try{localStorage.setItem('picoffee.'+k,v)}catch(e){}}
 function theme(v){if(!themes.includes(v))v='retro';document.documentElement.dataset.cafe=v;document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===v)));save('theme',v)}
 function drink(v){if(!Object.hasOwn(drinks,v))v='none';const tray=document.getElementById('cafe-companion');tray.hidden=v==='none';document.querySelectorAll('[data-drink-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.drinkChoice===v)));if(v!=='none'){document.getElementById('cafe-cup').dataset.drink=v;document.getElementById('cafe-drink-image').src=drinks[v].src;document.getElementById('cafe-drink-name').textContent=drinks[v].name;}save('drink',v)}
 function clock(){const d=new Date(),h=d.getHours();document.documentElement.dataset.evening=String(h>=19||h<6);document.getElementById('cafe-clock').textContent=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' / '+(h>=19||h<6?'夜间咖啡馆':'日间咖啡馆')}
-function room(){document.querySelectorAll('.room-menu a').forEach(a=>a.classList.toggle('active-room',a.hash===location.hash))}
+function room(){document.querySelectorAll('.room-menu a').forEach(a=>a.classList.toggle('active-room',a.hash===location.hash||(a.hash==='#wen'&&document.getElementById(location.hash.slice(1))?.classList.contains('reading-entry'))))}
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>theme(b.dataset.themeChoice)));document.querySelectorAll('[data-drink-choice]').forEach(b=>b.addEventListener('click',()=>drink(b.dataset.drinkChoice)));document.getElementById('cafe-clear').addEventListener('click',()=>drink('none'));theme(read('theme'));drink(read('drink'));clock();setInterval(clock,30000);room();window.addEventListener('hashchange',room);
 })();
 </script>
 <script>
-(()=>{const form=document.getElementById('guest-form'),status=document.getElementById('guest-status'),list=document.getElementById('guest-list'),send=document.getElementById('guest-send');const endpoint='/api/guestbook';async function load(){try{const r=await fetch(endpoint,{cache:'no-store'});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.messages))throw Error();list.replaceChildren();for(const m of data.messages){const a=document.createElement('article');a.className='guest-note';const n=document.createElement('strong');n.textContent=m.name;const t=document.createElement('time');t.textContent=new Date(m.created_at).toLocaleString('zh-CN');const p=document.createElement('p');p.textContent=m.message;a.append(n,t,p);list.append(a)}if(!data.messages.length)list.textContent='还没有公开便签，欢迎成为第一位访客。';send.disabled=false;status.textContent='';}catch(e){send.disabled=true;status.textContent='留言服务暂未启用或连接失败，其他栏目仍可正常使用。';list.textContent='暂时无法读取留言。'}}form.addEventListener('submit',async e=>{e.preventDefault();send.disabled=true;status.textContent='正在提交……';try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('guest-name').value,message:document.getElementById('guest-text').value,website:document.getElementById('guest-website').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'提交失败');form.reset();status.textContent='便签已提交，等待店主审核。'}catch(e){status.textContent=e.message||'提交失败，请稍后重试。'}finally{send.disabled=false}});if(location.protocol==='file:'){status.textContent='本地预览：部署并启用留言服务后即可提交。';list.textContent='上线后显示公开便签。'}else load();})();
+(()=>{
+const form=document.getElementById('guest-form'),status=document.getElementById('guest-status'),list=document.getElementById('guest-list'),send=document.getElementById('guest-send'),retry=document.getElementById('guest-retry');
+const endpoint='/api/guestbook';
+async function call(options={}){const r=await fetch(endpoint,{cache:'no-store',...options});if(!r.headers.get('content-type')?.includes('application/json'))throw Error('留言服务尚未部署。');const d=await r.json();if(!r.ok)throw Error(d.error||'连接失败，请稍后重试。');return d;}
+async function load(){send.disabled=true;retry.hidden=true;status.textContent='正在连接留言簿……';try{const d=await call();if(!Array.isArray(d.messages))throw Error('留言数据格式异常。');list.replaceChildren();for(const m of d.messages){const a=document.createElement('article');a.className='guest-note';const n=document.createElement('strong');n.textContent=m.name;const t=document.createElement('time');t.dateTime=m.created_at;t.textContent=new Date(m.created_at).toLocaleString('zh-CN');const p=document.createElement('p');p.textContent=m.message;a.append(n,t,p);list.append(a);}if(!d.messages.length)list.textContent='还没有公开便签，欢迎成为第一位访客。';send.disabled=false;status.textContent='';}catch(e){status.textContent=e.message||'连接失败。';list.textContent='暂时无法读取留言。';retry.hidden=false;}}
+retry.addEventListener('click',load);
+form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled)return;const name=document.getElementById('guest-name').value.trim(),message=document.getElementById('guest-text').value.trim();if(!message){status.textContent='请输入留言。';return;}send.disabled=true;status.textContent='正在提交……';try{await call({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,message,website:document.getElementById('guest-website').value})});form.reset();status.textContent='便签已提交，等待店主审核。';}catch(e){status.textContent=e.message||'提交失败，请稍后重试。';}finally{send.disabled=false;}});
+if(location.protocol==='file:'){status.textContent='本地预览：上线并连接数据库后即可留言。';list.textContent='上线后显示公开便签。';}else load();
+})();
 </script>
 </body>
 </html>

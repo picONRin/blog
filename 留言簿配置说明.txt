@@ -1,9 +1,0 @@
-1. 将 index.html 和 functions 文件夹复制到原 Git 项目根目录。画/2026 的图片已在你的电脑上，无需再次复制，但要提交 Git。
-2. Cloudflare 控制台创建 D1 数据库（例如 picoffee-guestbook），打开数据库 Console，执行 guestbook.sql 的全部内容。
-3. Workers & Pages > Picoffee Pages 项目 > Settings > Bindings > Add > D1 database bindings，变量名 GUESTBOOK_DB，选刚创建的数据库。生产环境配置后重新部署。若用预览环境，也需要相应绑定。
-4. GitHub Desktop Commit、Push，等部署成功。留言默认待审核；本地直接打开 HTML 时不会提交。
-5. 在 D1 Console 查看待审核留言：SELECT * FROM guestbook WHERE approved=0 ORDER BY id DESC;
-   审核通过（例如 id=1）：UPDATE guestbook SET approved=1 WHERE id=1;
-   删除（例如 id=1）：DELETE FROM guestbook WHERE id=1;
-   注意用实际留言 ID 替换示例数字。
-6. 仅公开已审核留言，最多显示最新100条。基础防重复、待审队列限制和隐藏字段防垃圾提交，不是完整防刷系统；如遇持续垃圾提交，可再加 Turnstile 或限流。
