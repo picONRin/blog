@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS content_items (id TEXT PRIMARY KEY, published INTEGER NOT NULL DEFAULT 0 CHECK(published IN (0,1)), data TEXT NOT NULL);

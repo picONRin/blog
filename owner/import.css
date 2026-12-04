@@ -1,3 +1,0 @@
-textarea,select{display:block;width:100%;padding:12px;border:1px solid #bda17a;background:#e8d9bd;color:#34251e;font:inherit;margin:8px 0 12px}textarea{resize:vertical}hr{border:0;border-top:1px dashed #bda17a;margin:36px 0}#result{white-space:pre-wrap;overflow-wrap:anywhere}label input{max-width:100%}
-
-.editor-panel{max-width:760px;margin:20px auto}.editor-panel h2{text-align:center;margin-bottom:24px}.editor-panel form{max-width:620px;margin:auto}.editor-panel input:not([type=file]){width:100%;max-width:none}.editor-panel form>button{display:block;margin:24px auto 0;min-width:160px}.editor-panel select,.editor-panel textarea{box-sizing:border-box}.back-link{margin-bottom:12px}#result{color:#814d2d}
